@@ -2,17 +2,29 @@
 """Bodha: exact facts about a code change, taken from git.
 
     bodha.py facts [--base REF] [--repo DIR]
+    bodha.py stamp RECORD
+    bodha.py check RECORD... [--coverage] [--base REF]
 
-Prints JSON describing what changed: each changed file, the line ranges
-added or edited, which repo files each changed file uses or is used by,
-and a Mermaid diagram of that neighborhood. Everything here is computed
+`facts` prints JSON describing what changed: each changed file, the line
+ranges added or edited, which repo files each changed file uses or is used
+by, and a Mermaid diagram of that neighborhood. Everything is computed
 from git and the source text, never guessed, so a coding assistant can
 write the "why" around facts it did not have to invent.
+
+`stamp` adds a fingerprint of the cited lines to every code link in a
+record. `check` then proves each link still points at those same lines,
+reports links whose code moved or changed, and flags hard-to-read
+sentences. With --coverage it also requires every changed file to be
+explained.
+
+Code links in a record look like [app/db.py:4-9](/app/db.py#L4-L9).
+The leading slash means "from the repo root", which GitHub also uses.
 
 Standard library only. Python 3.9 or newer.
 """
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -299,17 +311,168 @@ def facts(repo, base=None):
     }
 
 
+# ---------------------------------------------------------------- records
+
+LINK = re.compile(r'\[([^\]]*)\]\((/[^)\s#]+)#L(\d+)(?:-L(\d+))?(?:\s+"h:([0-9a-f]+)")?\)')
+WHY_HEADING = re.compile(r"^##\s+Why each part exists\s*$", re.M)
+MAX_SENTENCE_WORDS = 30
+AI_TELLS = [
+    "seamless", "robust", "leverage", "delve", "utilize", "cutting-edge",
+    "game-changer", "it's worth noting", "in today's", "not just", "\u2014",
+]
+
+
+def fingerprint(lines):
+    text = "\n".join(line.rstrip() for line in lines)
+    return hashlib.sha1(text.encode("utf-8")).hexdigest()[:10]
+
+
+def file_lines(repo, path):
+    try:
+        with open(os.path.join(repo, path), encoding="utf-8", errors="replace") as fh:
+            return fh.read().splitlines()
+    except OSError:
+        return None
+
+
+def find_block(lines, want, size):
+    """Return the 1-based start of a block of `size` lines whose fingerprint is `want`, or None."""
+    for start in range(len(lines) - size + 1):
+        if fingerprint(lines[start:start + size]) == want:
+            return start + 1
+    return None
+
+
+def links(text):
+    for m in LINK.finditer(text):
+        start = int(m.group(3))
+        end = int(m.group(4) or start)
+        yield {
+            "match": m,
+            "label": m.group(1),
+            "path": m.group(2).lstrip("/"),
+            "start": start,
+            "end": end,
+            "hash": m.group(5),
+        }
+
+
+def link_text(link, start, end, digest):
+    rng = f"L{start}" if start == end else f"L{start}-L{end}"
+    label = f"{link['path']}:{start}" if start == end else f"{link['path']}:{start}-{end}"
+    return f'[{label}](/{link["path"]}#{rng} "h:{digest}")'
+
+
+def stamp(repo, record_path):
+    """Add fingerprints to unstamped links. Returns the list of problems that stopped a stamp."""
+    with open(record_path, encoding="utf-8") as fh:
+        text = fh.read()
+    problems, out, last = [], [], 0
+    for link in links(text):
+        m = link["match"]
+        out.append(text[last:m.start()])
+        last = m.end()
+        lines = file_lines(repo, link["path"])
+        if link["hash"]:
+            out.append(m.group(0))
+        elif lines is None:
+            problems.append(f"{link['path']}: file not found")
+            out.append(m.group(0))
+        elif link["start"] < 1 or link["end"] > len(lines) or link["start"] > link["end"]:
+            problems.append(f"{link['path']}:{link['start']}-{link['end']}: outside the file ({len(lines)} lines)")
+            out.append(m.group(0))
+        else:
+            digest = fingerprint(lines[link["start"] - 1:link["end"]])
+            out.append(link_text(link, link["start"], link["end"], digest))
+    out.append(text[last:])
+    with open(record_path, "w", encoding="utf-8") as fh:
+        fh.write("".join(out))
+    return problems
+
+
+def sentences(text):
+    text = re.sub(r"\[[^\]]*\]\([^)]*\)", "", text)  # links are citations, not prose
+    text = re.sub(r"`[^`]*`", "code", text)
+    text = re.sub(r"^\s*(?:[-*+]|\d+\.)\s+", "", text, flags=re.M)  # list markers
+    return [s.strip() for s in re.split(r"(?<=[.!?])\s+|\n+", text) if s.strip()]
+
+
+def check(repo, record_path, coverage=False, base=None):
+    """Return a list of problems with one record. Empty means it passes."""
+    with open(record_path, encoding="utf-8") as fh:
+        text = fh.read()
+    name = os.path.relpath(record_path, repo)
+    problems = []
+    found = list(links(text))
+    if not found:
+        problems.append(f"{name}: no code links")
+    for link in found:
+        where = f"{name}: {link['path']}:{link['start']}-{link['end']}"
+        lines = file_lines(repo, link["path"])
+        size = link["end"] - link["start"] + 1
+        if lines is None:
+            problems.append(f"{where}: file not found")
+        elif link["start"] < 1 or link["end"] > len(lines) or size < 1:
+            problems.append(f"{where}: outside the file ({len(lines)} lines)")
+        elif not link["hash"]:
+            problems.append(f"{where}: not stamped; run `bodha.py stamp`")
+        elif fingerprint(lines[link["start"] - 1:link["end"]]) != link["hash"]:
+            moved = find_block(lines, link["hash"], size)
+            if moved:
+                problems.append(f"{where}: code moved to lines {moved}-{moved + size - 1}")
+            else:
+                problems.append(f"{where}: code changed since this was written")
+    m = WHY_HEADING.search(text)
+    body = text[m.end():].split("\n## ", 1)[0] if m else text
+    for sentence in sentences(body):
+        words = len(sentence.split())
+        if words > MAX_SENTENCE_WORDS:
+            problems.append(f"{name}: sentence has {words} words (max {MAX_SENTENCE_WORDS}): {sentence[:60]}...")
+    lowered = text.lower()
+    for tell in AI_TELLS:
+        if tell in lowered:
+            problems.append(f"{name}: avoid {tell!r}")
+    if coverage:
+        cited = {link["path"] for link in found}
+        for f in facts(repo, base)["files"]:
+            if f["status"] != "deleted" and f["lines"] and f["path"] not in cited and not is_record(f["path"]):
+                problems.append(f"{name}: changed file not explained: {f['path']}")
+    return problems
+
+
+def is_record(path):
+    return path.startswith(".bodha/")
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="bodha", description=__doc__.splitlines()[0])
     sub = parser.add_subparsers(dest="command", required=True)
     p_facts = sub.add_parser("facts", help="print exact facts about the current change as JSON")
     p_facts.add_argument("--base", help="compare HEAD with this ref; default is uncommitted work")
     p_facts.add_argument("--repo", default=".", help="path inside the git repo (default: .)")
+    p_stamp = sub.add_parser("stamp", help="fingerprint the code links in a record")
+    p_stamp.add_argument("record")
+    p_check = sub.add_parser("check", help="verify records still match the code")
+    p_check.add_argument("records", nargs="+")
+    p_check.add_argument("--coverage", action="store_true", help="every changed file must be linked")
+    p_check.add_argument("--base", help="with --coverage: compare HEAD with this ref")
     args = parser.parse_args(argv)
     if args.command == "facts":
         json.dump(facts(args.repo, args.base), sys.stdout, indent=2)
         sys.stdout.write("\n")
-    return 0
+        return 0
+    repo = git(".", "rev-parse", "--show-toplevel").strip()
+    if args.command == "stamp":
+        problems = stamp(repo, args.record)
+    else:
+        problems = []
+        for record in args.records:
+            problems += check(repo, record, args.coverage, args.base)
+    for problem in problems:
+        print(problem)
+    if not problems and args.command == "check":
+        print(f"ok: {len(args.records)} record(s)")
+    return 1 if problems else 0
 
 
 if __name__ == "__main__":
