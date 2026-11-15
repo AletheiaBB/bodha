@@ -56,6 +56,15 @@ class StampAndCheckTest(unittest.TestCase):
         self.assertEqual(len(problems), 1)
         self.assertIn("code moved to lines 6-7", problems[0])
 
+    def test_repeated_block_is_not_claimed_as_moved(self):
+        # Found by the evaluation: a line like `}` appears many times, so "moved" was a guess.
+        record = RECORD.replace("L4-L5", "L2-L2").replace("app/service.py:4-5", "app/service.py:2")
+        write(self.r.path, ".bodha/records/2026-11-15-reuse.md", record)
+        bodha.stamp(self.r.path, self.record)
+        write(self.r.path, "app/service.py", "import os\n" + SERVICE.replace("def run", "\ndef run"))
+        problems = bodha.check(self.r.path, self.record)
+        self.assertIn("same text appears", problems[0])
+
     def test_link_outside_file_is_reported(self):
         write(self.r.path, ".bodha/records/2026-11-15-reuse.md", RECORD.replace("L4-L5", "L4-L50"))
         problems = bodha.stamp(self.r.path, self.record)
