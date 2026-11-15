@@ -118,8 +118,8 @@ def count_lines(path):
 
 # ---------------------------------------------------------------- imports
 
-PY_IMPORT = re.compile(r"^\s*import\s+([\w.]+(?:\s*,\s*[\w.]+)*)", re.M)
-PY_FROM = re.compile(r"^\s*from\s+(\.*)([\w.]*)\s+import\s+([\w*,\s()]+)", re.M)
+PY_IMPORT = re.compile(r"^[ \t]*import[ \t]+([\w.]+(?:[ \t]*,[ \t]*[\w.]+)*)", re.M)
+PY_FROM = re.compile(r"^[ \t]*from[ \t]+(\.*)([\w.]*)[ \t]+import[ \t]+(\([^)]*\)|[^\n#]+)", re.M)
 JS_SPEC = re.compile(
     r"""(?:import\s[^'"]*?from\s*|import\s*\(\s*|require\s*\(\s*|export\s[^'"]*?from\s*|import\s+)['"]([^'"]+)['"]""")
 GO_BLOCK = re.compile(r"^\s*import\s*\((.*?)\)", re.M | re.S)
@@ -144,14 +144,8 @@ class Resolver:
     def __init__(self, repo, tracked):
         self.repo = repo
         self.tracked = set(tracked)
-        self.py_modules = {}
-        for path in tracked:
-            if path.endswith(".py"):
-                parts = list(PurePosixPath(path).with_suffix("").parts)
-                if parts[-1] == "__init__":
-                    parts = parts[:-1]
-                for i in range(len(parts)):  # every suffix: src.pkg.mod, pkg.mod, mod
-                    self.py_modules.setdefault(".".join(parts[i:]), set()).add(path)
+        # Absolute Python imports resolve from the repo root and from src/, like a normal install.
+        self.py_roots = [""] + (["src"] if os.path.isdir(os.path.join(repo, "src")) else [])
         self.go_module = None
         if os.path.isfile(os.path.join(repo, "go.mod")):
             m = re.search(r"^module\s+(\S+)", read_text(repo, "go.mod"), re.M)
@@ -175,42 +169,43 @@ class Resolver:
         found.discard(path)
         return found
 
-    def _py_lookup(self, dotted):
-        hits = self.py_modules.get(dotted, set())
-        return next(iter(hits)) if len(hits) == 1 else None
+    def _py_file(self, base, dotted):
+        stem = "/".join(p for p in [base] + dotted.split(".") if p)
+        for cand in (stem + ".py", stem + "/__init__.py"):
+            if cand in self.tracked:
+                return cand
+        return None
 
     def _python(self, path, text):
         found = set()
         for m in PY_IMPORT.finditer(text):
             for name in m.group(1).split(","):
-                hit = self._py_lookup(name.strip())
-                if hit:
-                    found.add(hit)
-        here = PurePosixPath(path).parent
+                for root in self.py_roots:
+                    hit = self._py_file(root, name.strip())
+                    if hit:
+                        found.add(hit)
+                        break
+        here = str(PurePosixPath(path).parent)
+        here = "" if here == "." else here
         for m in PY_FROM.finditer(text):
-            dots, module, names = m.group(1), m.group(2), m.group(3)
+            dots, module, names = m.group(1), m.group(2), re.findall(r"\w+", m.group(3))
             if dots:  # relative import: resolve against this file's package
-                base = here
+                base = PurePosixPath(here)
                 for _ in range(len(dots) - 1):
                     base = base.parent
-                stem = str(base / module.replace(".", "/")) if module else str(base)
-                stem = stem.lstrip("./") if stem != "." else ""
-                for cand in (stem + ".py", stem + "/__init__.py"):
-                    if cand in self.tracked:
-                        found.add(cand)
-                if not module:
-                    for name in re.findall(r"\w+", names):
-                        cand = f"{stem}/{name}.py" if stem else f"{name}.py"
-                        if cand in self.tracked:
-                            found.add(cand)
+                bases = ["" if str(base) == "." else str(base)]
             else:
-                hit = self._py_lookup(module)
+                bases = self.py_roots
+            for base in bases:
+                hit = self._py_file(base, module) if module else None
+                subs = {self._py_file(base, f"{module}.{n}" if module else n) for n in names} - {None}
+                if not module and not subs:  # `from . import name` where name lives in __init__.py
+                    hit = self._py_file(base, "") if base else None
                 if hit:
                     found.add(hit)
-                for name in re.findall(r"\w+", names):  # from pkg import submodule
-                    sub = self._py_lookup(f"{module}.{name}")
-                    if sub:
-                        found.add(sub)
+                found |= subs
+                if hit or subs:
+                    break
         return found
 
     def _js(self, path, text):
@@ -335,12 +330,19 @@ def file_lines(repo, path):
         return None
 
 
+def find_blocks(lines, want, size):
+    """1-based starts of every block of `size` lines whose fingerprint is `want`."""
+    return [start + 1 for start in range(len(lines) - size + 1)
+            if fingerprint(lines[start:start + size]) == want]
+
+
 def find_block(lines, want, size):
-    """Return the 1-based start of a block of `size` lines whose fingerprint is `want`, or None."""
-    for start in range(len(lines) - size + 1):
-        if fingerprint(lines[start:start + size]) == want:
-            return start + 1
-    return None
+    """The start of the one matching block, or None when there are none or several.
+
+    A block that appears twice (a lone brace, a blank line) cannot say where it went.
+    """
+    hits = find_blocks(lines, want, size)
+    return hits[0] if len(hits) == 1 else None
 
 
 def links(text):
@@ -417,9 +419,12 @@ def check(repo, record_path, coverage=False, base=None):
         elif not link["hash"]:
             problems.append(f"{where}: not stamped; run `bodha.py stamp`")
         elif fingerprint(lines[link["start"] - 1:link["end"]]) != link["hash"]:
-            moved = find_block(lines, link["hash"], size)
-            if moved:
-                problems.append(f"{where}: code moved to lines {moved}-{moved + size - 1}")
+            hits = find_blocks(lines, link["hash"], size)
+            if len(hits) == 1:
+                problems.append(f"{where}: code moved to lines {hits[0]}-{hits[0] + size - 1}")
+            elif hits:
+                problems.append(f"{where}: lines changed; the same text appears {len(hits)} times, "
+                                "so fix this link by hand")
             else:
                 problems.append(f"{where}: code changed since this was written")
     m = WHY_HEADING.search(text)
