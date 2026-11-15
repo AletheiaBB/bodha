@@ -1,0 +1,15 @@
+# Secrets, never tracked
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+credentials*.json
+service-account*.json
+
+# Local tooling
+.venv/
+__pycache__/
+node_modules/
+.DS_Store
