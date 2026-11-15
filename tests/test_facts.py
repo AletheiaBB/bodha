@@ -88,6 +88,24 @@ class FactsTest(unittest.TestCase):
             self.assertIn(["app/cli.py", "app/service.py"], result["edges"])
             self.assertIn("class napp_service_py changed", result["mermaid"])
 
+    def test_consecutive_from_imports_are_all_read(self):
+        # Found by the evaluation: the reader used to swallow the next line.
+        with Repo() as r:
+            r.commit({"pkg/__init__.py": "from ._a import *\nfrom ._b import *\nfrom ._c import *\n",
+                      "pkg/_a.py": "", "pkg/_b.py": "", "pkg/_c.py": ""})
+            write(r.path, "pkg/__init__.py", "from ._a import *\nfrom ._b import *\nfrom ._c import *\nx = 1\n")
+            init = r.by_path(bodha.facts(r.path))["pkg/__init__.py"]
+            self.assertEqual(init["uses"], ["pkg/_a.py", "pkg/_b.py", "pkg/_c.py"])
+
+    def test_standard_library_names_do_not_match_repo_files(self):
+        # Found by the evaluation: `from types import X` used to link to src/click/types.py.
+        with Repo() as r:
+            r.commit({"src/pkg/__init__.py": "", "src/pkg/types.py": "",
+                      "src/pkg/core.py": "from types import TracebackType\nfrom pkg import types\n"})
+            write(r.path, "src/pkg/core.py", "from types import TracebackType\nfrom pkg import types\nx = 1\n")
+            core = r.by_path(bodha.facts(r.path))["src/pkg/core.py"]
+            self.assertEqual(core["uses"], ["src/pkg/__init__.py", "src/pkg/types.py"])
+
     def test_untracked_file_counts_as_added(self):
         with Repo() as r:
             r.commit({"README.md": "hi\n"})
