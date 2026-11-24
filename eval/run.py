@@ -1,28 +1,34 @@
 #!/usr/bin/env python3
-"""Evaluate Bodha on real commits from public repos.
+"""Evaluate Bodha on real commits from a broad sample of GitHub repos.
 
-    python3 eval/run.py REPOS_DIR [--per-repo 15] [--horizon 50]
+    python3 eval/run.py DATASET REPOS_DIR [--per-repo 10] [--out eval/results.json]
 
-REPOS_DIR holds git clones (with at least a few hundred commits of
-history). For each repo the script picks real commits and runs two
-experiments, each scored against an independent ground truth:
+DATASET comes from eval/sample.py. REPOS_DIR holds a clone of each repo,
+named owner__name, with a few hundred commits of history.
 
-1. Links between files. Bodha reads imports with simple pattern
-   matching. Ground truth uses each language's own parser: Python's
-   `ast`, Go's `go/parser` (eval/goimports) and the TypeScript compiler
-   (eval/jsimports.js). Scored as precision and recall over the links
-   that touch the changed files.
+Cases: per repo, up to --per-repo commits that change 1-15 Python,
+JavaScript, TypeScript or Go files, not counting vendored or generated
+code. Bot commits (Dependabot, Renovate) are skipped. Commits with at
+least 200 newer commits come first, so every horizon gets tested. In
+"ai" repos only commits whose message says "Co-Authored-By: Claude"
+count, so those cases are code an AI assistant wrote.
 
-2. Catching out-of-date records. For each commit, a record links every
-   changed hunk and is stamped. The repo then moves `--horizon` commits
-   forward. Ground truth is `git blame --reverse`, git's own line
-   tracking, which says whether each original line survived unedited. Bodha's verdict comes from the
-   same fingerprint logic `check` uses. The baseline is a plain line
-   link with no fingerprint, which is what snapshot tools leave behind.
+Experiment 1, file connections. Bodha's links (who imports whom) for the
+changed files are compared with ground truth from each language's own
+tools: Python's `ast` with its own module search, Go's parser plus
+`go list` for package folders, and the TypeScript compiler's reader and
+resolver with the project's tsconfig. None of it reuses Bodha's code.
 
-Needs git; Go for Go repos; Node plus the `typescript` package
-(on NODE_PATH) for JS/TS repos. Writes eval/results.json and prints a
-Markdown summary.
+Experiment 2, out-of-date records. At each case's commit a record links
+every changed block (and, for Python, the whole enclosing function) and
+is stamped. Each record is then checked again 10, 50 and 200 commits
+later. Ground truth is `git blame --reverse`: a link is stale when any
+of its original lines did not survive unedited. The baseline is a plain
+line link with no fingerprint.
+
+Also recorded: crashes, time per `facts` run, and what share of the
+source lines changed in each repo's last 100 commits (the AI-written ones
+in "ai" repos) are in languages Bodha reads.
 """
 
 import argparse
@@ -32,39 +38,67 @@ import os
 import subprocess
 import sys
 import time
+import traceback
+import warnings
 from pathlib import PurePosixPath
 
+warnings.filterwarnings("ignore", category=SyntaxWarning)  # old escape sequences in repo code
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "skills", "bodha", "scripts"))
 import bodha  # noqa: E402
 
-MAX_FILES_PER_COMMIT = 15
-MAX_LINKS_PER_COMMIT = 25
+MAX_FILES = 15
+MAX_LINKS = 25
+HORIZONS = (10, 50, 200)
+# Extensions counted as source code for the coverage figure.
+SOURCE_EXT = {".py", ".js", ".jsx", ".mjs", ".cjs", ".ts", ".tsx", ".mts", ".cts", ".go", ".java", ".kt",
+              ".rb", ".rs", ".c", ".h", ".cc", ".cpp", ".hpp", ".cs", ".php", ".swift", ".scala", ".vue",
+              ".svelte", ".dart", ".lua", ".sh", ".m", ".ex", ".exs", ".clj", ".r", ".jl", ".zig"}
 
 
 def git(repo, *args, check=True):
-    out = subprocess.run(["git", "-C", repo, *args], capture_output=True, text=True)
+    out = subprocess.run(["git", "-c", "core.quotePath=false", "-C", repo, *args],
+                         capture_output=True, text=True, encoding="utf-8", errors="replace")
     if check and out.returncode != 0:
-        raise RuntimeError(f"git {' '.join(args)}: {out.stderr.strip()}")
+        raise RuntimeError(f"git {' '.join(args[:2])}: {out.stderr.strip()[:200]}")
     return out.stdout
 
 
-# ------------------------------------------------------------ case selection
+# ------------------------------------------------------------ cases
 
-def pick_commits(repo, per_repo, horizon):
-    """Commits that change 1..15 supported source files and have `horizon` newer commits after them."""
-    history = git(repo, "rev-list", "--first-parent", "--no-merges", "HEAD").split()
-    picked = []
-    for i in range(horizon, len(history)):
-        sha = history[i]
+VENDORED = {"vendor", "node_modules", "third_party", "third-party", "dist", "build", ".yarn", "generated"}
+GENERATED_SUFFIXES = (".min.js", ".pb.go", "_pb2.py", ".gen.go", ".generated.ts", ".d.ts")
+
+
+def written_by_people_or_ai(path):
+    """Source a person or an assistant wrote, not vendored or generated code."""
+    parts = PurePosixPath(path).parts
+    return bool(bodha.language(path)) and not VENDORED & set(parts) and not path.endswith(GENERATED_SUFFIXES)
+
+
+def pick_cases(repo, group, per_repo):
+    """Newest qualifying commits, preferring ones old enough to test every horizon."""
+    rows = git(repo, "log", "--first-parent", "--no-merges", "--format=%H%x09%ae%x09%an", "HEAD").splitlines()
+    history = [r.split("\t")[0] for r in rows]
+    bots = {r.split("\t")[0] for r in rows if "[bot]" in r or "dependabot" in r or "renovate" in r}
+    ai = set()
+    if group == "ai":
+        ai = set(git(repo, "log", "--first-parent", "--no-merges", "-i",
+                     "--grep=Co-Authored-By: Claude", "--format=%H", "HEAD").split())
+    qualifying = []
+    for i, sha in enumerate(history):
+        if sha in bots or (group == "ai" and sha not in ai):
+            continue
         if not git(repo, "rev-parse", "--verify", "-q", f"{sha}^", check=False).strip():
-            continue  # shallow boundary, no parent
-        names = git(repo, "diff", "--name-only", f"{sha}^", sha).split()
-        source = [n for n in names if bodha.language(n)]
-        if 1 <= len(source) <= MAX_FILES_PER_COMMIT:
-            picked.append((sha, history[i - horizon]))
-        if len(picked) == per_repo:
-            break
+            continue
+        names = [n for n in git(repo, "diff", "--name-only", "-z", f"{sha}^", sha).split("\0") if n]
+        if 1 <= sum(map(written_by_people_or_ai, names)) <= MAX_FILES:
+            qualifying.append((i, sha))
+    picked = []
+    for floor in sorted(HORIZONS, reverse=True) + [0]:
+        for i, sha in qualifying:
+            if i >= floor and sha not in {c["commit"] for c in picked} and len(picked) < per_repo:
+                picked.append({"commit": sha, "later": {h: history[i - h] for h in HORIZONS if i - h >= 0}})
     return picked
 
 
@@ -72,7 +106,7 @@ def pick_commits(repo, per_repo, horizon):
 
 def py_truth(repo, files, tracked):
     tracked = set(tracked)
-    roots = [r for r in ("", "src") if r == "" or os.path.isdir(os.path.join(repo, r))]
+    roots = [""] + (["src"] if os.path.isdir(os.path.join(repo, "src")) else [])
 
     def module_file(base, dotted):
         stem = "/".join(p for p in [base] + dotted.split(".") if p)
@@ -84,38 +118,35 @@ def py_truth(repo, files, tracked):
     out = {}
     for path in files:
         try:
-            tree = ast.parse(open(os.path.join(repo, path), encoding="utf-8", errors="replace").read())
-        except (SyntaxError, ValueError, OSError):
-            out[path] = set()
-            continue
+            with open(os.path.join(repo, path), encoding="utf-8", errors="replace") as fh:
+                tree = ast.parse(fh.read())
+        except (SyntaxError, ValueError, OSError, RecursionError):
+            continue  # unparsable files are skipped on both sides
         found = set()
         here = str(PurePosixPath(path).parent)
         here = "" if here == "." else here
         for node in ast.walk(tree):
             if isinstance(node, ast.Import):
                 for alias in node.names:
-                    for root in roots:
-                        hit = module_file(root, alias.name)
-                        if hit:
-                            found.add(hit)
-                            break
+                    hit = next((h for h in (module_file(r, alias.name) for r in roots) if h), None)
+                    if hit:
+                        found.add(hit)
             elif isinstance(node, ast.ImportFrom):
                 if node.level:
                     base = PurePosixPath(here)
                     for _ in range(node.level - 1):
                         base = base.parent
-                    base = "" if str(base) == "." else str(base)
-                    bases = [base]
+                    bases = ["" if str(base) == "." else str(base)]
                 else:
                     bases = roots
                 for base in bases:
                     hit = module_file(base, node.module) if node.module else None
-                    if hit:
-                        found.add(hit)
-                    subs = [module_file(base, f"{node.module}.{a.name}" if node.module else a.name)
-                            for a in node.names]
-                    found.update(s for s in subs if s)
-                    if hit or any(subs):
+                    subs = {module_file(base, f"{node.module}.{a.name}" if node.module else a.name)
+                            for a in node.names} - {None}
+                    if not node.module and not subs and base:
+                        hit = module_file(base, "")
+                    found |= ({hit} if hit else set()) | subs
+                    if hit or subs:
                         break
         found.discard(path)
         out[path] = found
@@ -123,229 +154,192 @@ def py_truth(repo, files, tracked):
 
 
 def go_truth(repo, files, tracked):
-    tool = os.path.join(HERE, "goimports")
-    raw = subprocess.run(["go", "run", "."], cwd=tool, input="\n".join(os.path.join(repo, f) for f in files),
-                         capture_output=True, text=True, check=True).stdout
-    parsed = {os.path.relpath(k, repo): v for k, v in json.loads(raw).items()}
-    module = None
-    gomod = os.path.join(repo, "go.mod")
-    if os.path.isfile(gomod):
-        for line in open(gomod):
-            if line.startswith("module "):
-                module = line.split()[1]
+    if not os.path.isfile(os.path.join(repo, "go.mod")):
+        return {}
+    # `go list` may fetch the Go version and modules a repo asks for; it never builds or runs repo code.
+    env = dict(os.environ, GOFLAGS="-mod=mod", GOWORK="off", GOTOOLCHAIN="auto")
+    listed = subprocess.run(["go", "list", "-e", "-find", "-f", "{{.ImportPath}}\t{{.Dir}}", "./..."],
+                            cwd=repo, capture_output=True, text=True, env=env).stdout
     dirs = {}
+    for line in listed.splitlines():
+        if "\t" in line:
+            imp, d = line.split("\t", 1)
+            dirs[imp] = os.path.relpath(d, repo).replace(os.sep, "/")
+    by_dir = {}
     for p in tracked:
         if p.endswith(".go") and not p.endswith("_test.go"):
-            dirs.setdefault(str(PurePosixPath(p).parent), []).append(p)
+            by_dir.setdefault(str(PurePosixPath(p).parent), []).append(p)
+    parsed = json.loads(subprocess.run(["go", "run", "."], cwd=os.path.join(HERE, "goimports"), capture_output=True,
+                                       input="\n".join(os.path.join(repo, f) for f in files), text=True).stdout or "{}")
     out = {}
-    for path in files:
+    for full, specs in parsed.items():
+        path = os.path.relpath(full, repo)
         found = set()
-        for spec in parsed.get(path, []):
-            if module and (spec == module or spec.startswith(module + "/")):
-                found.update(dirs.get(spec[len(module):].lstrip("/") or ".", []))
+        for spec in specs:
+            if spec in dirs:
+                found.update(by_dir.get(dirs[spec], []))
         found.discard(path)
         out[path] = found
     return out
 
 
 def js_truth(repo, files, tracked):
-    tracked = set(tracked)
-    raw = subprocess.run(["node", os.path.join(HERE, "jsimports.js")],
-                         input="\n".join(os.path.join(repo, f) for f in files),
-                         capture_output=True, text=True, check=True).stdout
-    parsed = {os.path.relpath(k, repo): v for k, v in json.loads(raw).items()}
-    exts = bodha.JS_EXTENSIONS
-    out = {}
-    for path in files:
-        found = set()
-        here = PurePosixPath(path).parent
-        for spec in parsed.get(path, []):
-            if not spec.startswith("."):
-                continue
-            target = os.path.normpath(str(here / spec))
-            cands = [target] + [target + e for e in exts] + [f"{target}/index{e}" for e in exts]
-            if target.endswith(".js"):
-                cands += [target[:-3] + e for e in (".ts", ".tsx")]
-            hit = next((c for c in cands if c in tracked), None)
-            if hit:
-                found.add(hit)
-        found.discard(path)
-        out[path] = found
-    return out
+    raw = subprocess.run(["node", os.path.join(HERE, "jsimports.js"), repo], input="\n".join(files),
+                         capture_output=True, text=True).stdout
+    supported = set(tracked)
+    return {p: {t for t in targets if t in supported} for p, targets in json.loads(raw or "{}").items()}
 
 
 TRUTH = {"python": py_truth, "go": go_truth, "js": js_truth}
 
 
 def truth_edges(repo, changed, tracked):
-    """Ground-truth (src, dst) links that touch a changed file."""
     edges = set()
     for lang, fn in TRUTH.items():
         lang_files = [p for p in tracked if bodha.language(p) == lang]
-        if not lang_files:
-            continue
-        imports = fn(repo, lang_files, tracked)
-        for src, dsts in imports.items():
-            for dst in dsts:
-                if src in changed or dst in changed:
-                    edges.add((src, dst))
+        if lang_files:
+            for src, dsts in fn(repo, lang_files, tracked).items():
+                edges |= {(src, d) for d in dsts if src in changed or d in changed}
     return edges
 
 
 # ------------------------------------------------------------ experiment 1
 
-def links_experiment(repo, sha):
+def connections(repo, sha):
     git(repo, "checkout", "-q", "--force", sha)
+    git(repo, "clean", "-qfdx")
     start = time.perf_counter()
     result = bodha.facts(repo, base=f"{sha}^")
     seconds = time.perf_counter() - start
     changed = {f["path"] for f in result["files"] if f["status"] != "deleted" and f["language"]}
-    tracked = [p for p in git(repo, "ls-files").splitlines() if bodha.language(p)]
-    ours = set()
-    for f in result["files"]:
-        for dst in f["uses"]:
-            ours.add((f["path"], dst))
-        for src in f["used_by"]:
-            ours.add((src, f["path"]))
+    tracked = [p for p in git(repo, "ls-files", "-z").split("\0") if p and bodha.language(p)]
+    ours = {(f["path"], d) for f in result["files"] for d in f["uses"]}
+    ours |= {(s, f["path"]) for f in result["files"] for s in f["used_by"]}
     truth = truth_edges(repo, changed, tracked)
-    return {"seconds": seconds, "ours": len(ours), "truth": len(truth), "both": len(ours & truth),
-            "missed": sorted(map(list, truth - ours))[:5], "extra": sorted(map(list, ours - truth))[:5]}
+    return {"seconds": seconds, "tracked": len(tracked), "ours": len(ours), "truth": len(truth),
+            "both": len(ours & truth), "missed": sorted(map(list, truth - ours))[:3],
+            "extra": sorted(map(list, ours - truth))[:3]}
 
 
 # ------------------------------------------------------------ experiment 2
 
-def show_lines(repo, ref, path):
+def show(repo, ref, path):
     out = subprocess.run(["git", "-C", repo, "show", f"{ref}:{path}"], capture_output=True)
-    if out.returncode != 0:
-        return None
-    return out.stdout.decode("utf-8", errors="replace").splitlines()
+    return out.stdout.decode("utf-8", errors="replace").splitlines() if out.returncode == 0 else None
 
 
-def blame_truth(repo, sha, later, path, s, e):
-    """git blame --reverse follows each line of `sha` forward and names the last commit it survived to."""
+def blame_stale(repo, sha, later, path, s, e):
     out = git(repo, "blame", "--reverse", "--porcelain", f"-L{s},{e}", f"{sha}..{later}", "--", path, check=False)
-    last = [line.split()[0] for line in out.splitlines()
-            if len(line) > 40 and line[40:41] == " " and all(c in "0123456789abcdef" for c in line[:40])]
-    if not last:
-        return "changed"
-    return "unchanged" if all(c == later for c in last) else "changed"
+    last = [line[:40] for line in out.splitlines()
+            if len(line) > 41 and line[40] == " " and all(c in "0123456789abcdef" for c in line[:40])]
+    return not last or any(c != later for c in last)
 
 
-def staleness_experiment(repo, sha, later):
+def enclosing_functions(text, ranges):
+    """For Python: the whole def/class around each changed block, the way a person would link it."""
+    try:
+        tree = ast.parse("\n".join(text))
+    except (SyntaxError, ValueError, RecursionError):
+        return []
+    nodes = [n for n in ast.walk(tree) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef))]
+    picked = set()
+    for s, _ in ranges:
+        inside = [n for n in nodes if n.lineno <= s <= n.end_lineno]
+        if inside:
+            n = min(inside, key=lambda n: n.end_lineno - n.lineno)
+            picked.add((n.lineno, n.end_lineno))
+    return sorted(picked)
+
+
+def links_for(repo, sha):
     diff = bodha.parse_diff(git(repo, "diff", "-U0", "--no-color", "--no-ext-diff", "--find-renames", f"{sha}^", sha))
-    links = [(p, s, e) for p, f in sorted(diff.items()) if bodha.language(p) for s, e in f["lines"]]
-    rows = []
-    for path, s, e in links[:MAX_LINKS_PER_COMMIT]:
-        before = show_lines(repo, sha, path)
-        if before is None or e > len(before):
+    links = []
+    for path, f in sorted(diff.items()):
+        if not bodha.language(path) or not f["lines"]:
             continue
-        stamp = bodha.fingerprint(before[s - 1:e])
-        after = show_lines(repo, later, path)
-        size = e - s + 1
-        if after is None:
-            verdict, truth, plain_same = "missing", "changed", False
-        else:
-            if e <= len(after) and bodha.fingerprint(after[s - 1:e]) == stamp:
-                verdict = "ok"
+        before = show(repo, sha, path)
+        if before is None:
+            continue
+        links += [("block", path, s, e, before) for s, e in f["lines"] if e <= len(before)]
+        if bodha.language(path) == "python":
+            links += [("function", path, s, e, before) for s, e in enclosing_functions(before, f["lines"])]
+    return links[:MAX_LINKS]
+
+
+def staleness(repo, sha, later_by_horizon):
+    rows = []
+    links = links_for(repo, sha)
+    for horizon, later in later_by_horizon.items():
+        for kind, path, s, e, before in links:
+            stamp = bodha.fingerprint(before[s - 1:e])
+            after = show(repo, later, path)
+            if after is None:
+                verdict, stale, plain_ok = "missing", True, False
             else:
-                hits = bodha.find_blocks(after, stamp, size)
-                verdict = "moved" if len(hits) == 1 else "ambiguous" if hits else "changed"
-            plain_same = e <= len(after) and after[s - 1:e] == before[s - 1:e]
-            truth = blame_truth(repo, sha, later, path, s, e)
-        rows.append({"path": path, "lines": [s, e], "verdict": verdict, "truth": truth, "plain_same": plain_same})
+                hits = bodha.find_blocks(after, stamp, e - s + 1)
+                if e <= len(after) and bodha.fingerprint(after[s - 1:e]) == stamp:
+                    verdict = "ok"
+                else:
+                    verdict = "moved" if len(hits) == 1 else "ambiguous" if hits else "changed"
+                stale = blame_stale(repo, sha, later, path, s, e)
+                plain_ok = e <= len(after) and after[s - 1:e] == before[s - 1:e]
+            rows.append({"horizon": int(horizon), "kind": kind, "verdict": verdict, "stale": stale,
+                         "plain_ok": plain_ok})
     return rows
 
 
-# ------------------------------------------------------------ report
+def coverage(repo, commits):
+    """Changed source lines in these commits, and how many are in languages Bodha reads."""
+    total = supported = 0
+    out = git(repo, "show", "--numstat", "--format=", "--no-renames", *commits) if commits else ""
+    for line in out.splitlines():
+        added, deleted, path = (line.split("\t") + ["", ""])[:3]
+        if added == "-" or PurePosixPath(path).suffix.lower() not in SOURCE_EXT:
+            continue
+        n = int(added) + int(deleted)
+        total += n
+        supported += n if bodha.language(path) else 0
+    return {"lines": total, "supported": supported}
 
-def pct(n, d):
-    return f"{100 * n / d:.1f}%" if d else "n/a"
 
-
-def summarize(results):
-    lines = ["| Repo | Language | Commits | Link precision | Link recall | Avg. facts time |",
-             "|---|---|---|---|---|---|"]
-    total = {"ours": 0, "truth": 0, "both": 0}
-    for repo, r in results.items():
-        o = sum(c["links"]["ours"] for c in r["cases"])
-        t = sum(c["links"]["truth"] for c in r["cases"])
-        b = sum(c["links"]["both"] for c in r["cases"])
-        secs = sum(c["links"]["seconds"] for c in r["cases"]) / max(1, len(r["cases"]))
-        total["ours"] += o
-        total["truth"] += t
-        total["both"] += b
-        lines.append(f"| {repo} | {r['language']} | {len(r['cases'])} | {pct(b, o)} | {pct(b, t)} | {secs:.2f}s |")
-    lines.append(f"| **All** | | {sum(len(r['cases']) for r in results.values())} | "
-                 f"**{pct(total['both'], total['ours'])}** | **{pct(total['both'], total['truth'])}** | |")
-
-    rows = [row for r in results.values() for c in r["cases"] for row in c["staleness"]]
-    changed = [x for x in rows if x["truth"] == "changed"]
-    unchanged = [x for x in rows if x["truth"] == "unchanged"]
-
-    def share(group, *verdicts):
-        return pct(sum(x["verdict"] in verdicts for x in group), len(group))
-
-    plain_wrong = sum(not x["plain_same"] for x in unchanged)
-    lines += [
-        "",
-        f"Out-of-date records: {len(rows)} stamped links, checked again after each repo moved forward.",
-        "",
-        f"Lines that were edited ({len(changed)} links, per `git blame --reverse`):",
-        "",
-        "| What Bodha said | Share |",
-        "|---|---|",
-        f"| Code changed, or file gone | {share(changed, 'changed', 'missing')} |",
-        f"| Same text appears several times; fix by hand | {share(changed, 'ambiguous')} |",
-        f"| Moved (wrong: it was edited) | {share(changed, 'moved')} |",
-        f"| Still fine (wrong: it was edited) | {share(changed, 'ok')} |",
-        "",
-        f"Lines that were not edited ({len(unchanged)} links):",
-        "",
-        "| What Bodha said | Share | Plain line link (baseline) |",
-        "|---|---|---|",
-        f"| Still fine, same place | {share(unchanged, 'ok')} | correct |",
-        f"| Moved, with the new line numbers | {share(unchanged, 'moved')} | silently points at other code |",
-        f"| Same text appears several times; fix by hand | {share(unchanged, 'ambiguous')} | silently points at other code |",
-        f"| Code changed (false alarm) | {share(unchanged, 'changed', 'missing')} | |",
-        "",
-        f"A plain line link, with no fingerprint, points at different code in {pct(plain_wrong, len(unchanged))} "
-        "of untouched cases and never notices edits.",
-    ]
-    return "\n".join(lines)
-
+# ------------------------------------------------------------ run
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("dataset")
     parser.add_argument("repos_dir")
-    parser.add_argument("--per-repo", type=int, default=15)
-    parser.add_argument("--horizon", type=int, default=50)
+    parser.add_argument("--per-repo", type=int, default=10)
     parser.add_argument("--out", default=os.path.join(HERE, "results.json"))
     args = parser.parse_args()
-    results = {}
-    for name in sorted(os.listdir(args.repos_dir)):
-        repo = os.path.join(args.repos_dir, name)
+    with open(args.dataset) as fh:
+        dataset = json.load(fh)
+    results = []
+    for entry in dataset["repos"]:
+        repo = os.path.realpath(os.path.join(args.repos_dir, entry["repo"].replace("/", "__")))
         if not os.path.isdir(os.path.join(repo, ".git")):
+            results.append({**entry, "status": "not cloned", "cases": []})
             continue
         head = git(repo, "rev-parse", "HEAD").strip()
-        cases = []
-        langs = {}
+        record = {**entry, "status": "ok", "head": head, "cases": []}
+        recent = git(repo, "rev-list", "--no-merges", "--max-count=100", "HEAD").split()
+        if entry["group"] == "ai":  # only the AI-written ones
+            recent = git(repo, "log", "--no-merges", "--max-count=100", "-i",
+                         "--grep=Co-Authored-By: Claude", "--format=%H", "HEAD").split()
+        record["coverage"] = coverage(repo, recent)
         try:
-            for sha, later in pick_commits(repo, args.per_repo, args.horizon):
-                case = {"commit": sha, "later": later}
-                case["links"] = links_experiment(repo, sha)
-                case["staleness"] = staleness_experiment(repo, sha, later)
-                cases.append(case)
-                for p in git(repo, "diff", "--name-only", f"{sha}^", sha).split():
-                    if bodha.language(p):
-                        langs[bodha.language(p)] = langs.get(bodha.language(p), 0) + 1
-                print(f"{name} {sha[:8]}: {case['links']['both']}/{case['links']['truth']} links, "
-                      f"{len(case['staleness'])} stamped", file=sys.stderr)
+            for case in pick_cases(repo, entry["group"], args.per_repo):
+                try:
+                    case["connections"] = connections(repo, case["commit"])
+                    case["staleness"] = staleness(repo, case["commit"], case["later"])
+                except Exception:  # noqa: BLE001 - a crash is a result to report, not to hide
+                    case["crash"] = traceback.format_exc(limit=3)
+                record["cases"].append(case)
         finally:
-            git(repo, "checkout", "-q", "--force", head)
-        results[name] = {"head": head, "language": max(langs, key=langs.get) if langs else "?", "cases": cases}
+            git(repo, "checkout", "-q", "--force", head, check=False)
+        results.append(record)
+        print(f"{entry['repo']}: {len(record['cases'])} cases", file=sys.stderr)
     with open(args.out, "w") as fh:
-        json.dump(results, fh, indent=1)
-    print(summarize(results))
+        json.dump({"dataset": dataset, "results": results}, fh, indent=1)
 
 
 if __name__ == "__main__":
