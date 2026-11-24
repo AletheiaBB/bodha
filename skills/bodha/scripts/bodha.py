@@ -2,17 +2,29 @@
 """Bodha: exact facts about a code change, taken from git.
 
     bodha.py facts [--base REF] [--repo DIR]
+    bodha.py stamp RECORD
+    bodha.py check RECORD... [--coverage] [--base REF]
 
-Prints JSON describing what changed: each changed file, the line ranges
-added or edited, which repo files each changed file uses or is used by,
-and a Mermaid diagram of that neighborhood. Everything here is computed
+`facts` prints JSON describing what changed: each changed file, the line
+ranges added or edited, which repo files each changed file uses or is used
+by, and a Mermaid diagram of that neighborhood. Everything is computed
 from git and the source text, never guessed, so a coding assistant can
 write the "why" around facts it did not have to invent.
+
+`stamp` adds a fingerprint of the cited lines to every code link in a
+record. `check` then proves each link still points at those same lines,
+reports links whose code moved or changed, and flags hard-to-read
+sentences. With --coverage it also requires every changed file to be
+explained.
+
+Code links in a record look like [app/db.py:4-9](/app/db.py#L4-L9).
+The leading slash means "from the repo root", which GitHub also uses.
 
 Standard library only. Python 3.9 or newer.
 """
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -32,11 +44,26 @@ LANGUAGES = {
 JS_EXTENSIONS = [".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".mts", ".cts"]
 
 
-def git(repo, *args):
-    out = subprocess.run(["git", "-C", repo, *args], capture_output=True, text=True)
-    if out.returncode != 0:
-        raise SystemExit(f"git {' '.join(args)} failed: {out.stderr.strip()}")
-    return out.stdout
+EMPTY_TREE = "4b825dc642cb6eb9a060e54bf8d69288fbee4904"  # git's id for "no files yet"
+
+
+def git(repo, *args, check=True):
+    out = subprocess.run(["git", "-c", "core.quotePath=false", "-C", repo, *args],
+                         capture_output=True, text=True, encoding="utf-8", errors="replace")
+    if out.returncode != 0 and check:
+        raise SystemExit(f"bodha: git {args[0]} failed: {out.stderr.strip().splitlines()[0] if out.stderr.strip() else ''}")
+    return out.stdout if out.returncode == 0 else None
+
+
+def repo_root(path):
+    root = git(path, "rev-parse", "--show-toplevel", check=False)
+    if root is None:
+        raise SystemExit("bodha: not inside a git repo; run this from your project's folder")
+    return root.strip()
+
+
+def has_commit(repo, ref):
+    return git(repo, "rev-parse", "--verify", "--quiet", f"{ref}^{{commit}}", check=False) is not None
 
 
 def language(path):
@@ -46,6 +73,15 @@ def language(path):
 # ---------------------------------------------------------------- changes
 
 HUNK = re.compile(r"^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@")
+ESCAPES = {"n": "\n", "t": "\t", '"': '"', "\\": "\\"}
+
+
+def diff_path(raw):
+    """A path from a ---/+++ line: drop git's trailing tab and undo C-style quoting."""
+    raw = raw.rstrip("\t")
+    if raw.startswith('"') and raw.endswith('"'):
+        raw = re.sub(r'\\(["\\nt])', lambda m: ESCAPES[m.group(1)], raw[1:-1])
+    return raw[2:] if raw[:2] in ("a/", "b/") else raw
 
 
 def parse_diff(text):
@@ -57,13 +93,13 @@ def parse_diff(text):
         if line.startswith("diff --git "):
             current, old_path = None, None
         elif line.startswith("--- "):
-            old_path = None if line == "--- /dev/null" else line[6:]
+            old_path = None if line == "--- /dev/null" else diff_path(line[4:])
         elif line.startswith("+++ "):
             if line == "+++ /dev/null":  # deleted file
                 current = old_path
                 files[current] = {"status": "deleted", "old_path": None, "lines": []}
             else:
-                current = line[6:]
+                current = diff_path(line[4:])
                 status = "added" if old_path is None else "modified"
                 renamed = old_path if old_path not in (None, current) else None
                 if renamed:
@@ -78,19 +114,77 @@ def parse_diff(text):
     return files
 
 
-def changed_files(repo, base):
-    args = ["diff", "-U0", "--no-color", "--no-ext-diff", "--find-renames"]
+def diff_target(repo, base):
     if base:
-        args.append(f"{base}...HEAD")
-    else:
-        args.append("HEAD")
-    files = parse_diff(git(repo, *args))
-    if not base:  # untracked files are new work too
-        for path in git(repo, "ls-files", "--others", "--exclude-standard").splitlines():
-            count = count_lines(os.path.join(repo, path))
+        if not has_commit(repo, base):
+            raise SystemExit(f"bodha: --base {base!r} is not a branch, tag or commit in this repo")
+        return f"{base}...HEAD"
+    return "HEAD" if has_commit(repo, "HEAD") else EMPTY_TREE
+
+
+def name_status(repo, target):
+    """Every changed path with its status, including pure renames and binary files."""
+    fields = git(repo, "diff", "--name-status", "-z", "--find-renames", target).split("\0")
+    out, i = {}, 0
+    while i < len(fields) and fields[i]:
+        code = fields[i][0]
+        if code in "RC":
+            out[fields[i + 2]] = ("renamed" if code == "R" else "added", fields[i + 1])
+            i += 3
+        else:
+            out[fields[i + 1]] = ({"A": "added", "D": "deleted"}.get(code, "modified"), None)
+            i += 2
+    return out
+
+
+def binary_paths(repo, target):
+    fields = git(repo, "diff", "--numstat", "-z", "--find-renames", target).split("\0")
+    out, i = set(), 0
+    while i < len(fields) and fields[i]:
+        added, deleted, path = (fields[i].split("\t") + ["", ""])[:3]
+        if path == "":  # rename: the old and new paths follow as separate fields
+            path, i = fields[i + 2], i + 3
+        else:
+            i += 1
+        if added == "-" and deleted == "-":
+            out.add(path)
+    return out
+
+
+def is_binary(path):
+    try:
+        with open(path, "rb") as fh:
+            return b"\0" in fh.read(8192)
+    except OSError:
+        return False
+
+
+def skill_folder(repo):
+    """This skill's folder relative to the repo, or None when it is installed elsewhere."""
+    skill = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    rel = os.path.relpath(skill, repo).replace(os.sep, "/")
+    return None if rel.startswith("..") else rel + "/"
+
+
+def changed_files(repo, base):
+    target = diff_target(repo, base)
+    hunks = parse_diff(git(repo, "diff", "-U0", "--no-color", "--no-ext-diff", "--find-renames", target))
+    binary = binary_paths(repo, target)
+    files = {}
+    for path, (status, old_path) in name_status(repo, target).items():
+        lines = [] if status == "deleted" or path in binary else hunks.get(path, {}).get("lines", [])
+        files[path] = {"status": status, "old_path": old_path, "lines": lines, "binary": path in binary}
+    if not base:  # untracked files are new work too, except a freshly copied-in skill
+        skill = skill_folder(repo)
+        for path in git(repo, "ls-files", "--others", "--exclude-standard", "-z").split("\0"):
+            if not path or (skill and path.startswith(skill)):
+                continue
+            full = os.path.join(repo, path)
+            binary_file = is_binary(full)
+            count = 0 if binary_file else count_lines(full)
             files[path] = {"status": "added", "old_path": None,
-                           "lines": [[1, count]] if count else []}
-    return files
+                           "lines": [[1, count]] if count else [], "binary": binary_file}
+    return {p: f for p, f in files.items() if not is_record(p)}
 
 
 def count_lines(path):
@@ -106,8 +200,8 @@ def count_lines(path):
 
 # ---------------------------------------------------------------- imports
 
-PY_IMPORT = re.compile(r"^\s*import\s+([\w.]+(?:\s*,\s*[\w.]+)*)", re.M)
-PY_FROM = re.compile(r"^\s*from\s+(\.*)([\w.]*)\s+import\s+([\w*,\s()]+)", re.M)
+PY_IMPORT = re.compile(r"^[ \t]*import[ \t]+([\w.]+(?:[ \t]*,[ \t]*[\w.]+)*)", re.M)
+PY_FROM = re.compile(r"^[ \t]*from[ \t]+(\.*)([\w.]*)[ \t]+import[ \t]+(\([^)]*\)|[^\n#]+)", re.M)
 JS_SPEC = re.compile(
     r"""(?:import\s[^'"]*?from\s*|import\s*\(\s*|require\s*\(\s*|export\s[^'"]*?from\s*|import\s+)['"]([^'"]+)['"]""")
 GO_BLOCK = re.compile(r"^\s*import\s*\((.*?)\)", re.M | re.S)
@@ -132,14 +226,8 @@ class Resolver:
     def __init__(self, repo, tracked):
         self.repo = repo
         self.tracked = set(tracked)
-        self.py_modules = {}
-        for path in tracked:
-            if path.endswith(".py"):
-                parts = list(PurePosixPath(path).with_suffix("").parts)
-                if parts[-1] == "__init__":
-                    parts = parts[:-1]
-                for i in range(len(parts)):  # every suffix: src.pkg.mod, pkg.mod, mod
-                    self.py_modules.setdefault(".".join(parts[i:]), set()).add(path)
+        # Absolute Python imports resolve from the repo root and from src/, like a normal install.
+        self.py_roots = [""] + (["src"] if os.path.isdir(os.path.join(repo, "src")) else [])
         self.go_module = None
         if os.path.isfile(os.path.join(repo, "go.mod")):
             m = re.search(r"^module\s+(\S+)", read_text(repo, "go.mod"), re.M)
@@ -163,42 +251,43 @@ class Resolver:
         found.discard(path)
         return found
 
-    def _py_lookup(self, dotted):
-        hits = self.py_modules.get(dotted, set())
-        return next(iter(hits)) if len(hits) == 1 else None
+    def _py_file(self, base, dotted):
+        stem = "/".join(p for p in [base] + dotted.split(".") if p)
+        for cand in (stem + ".py", stem + "/__init__.py"):
+            if cand in self.tracked:
+                return cand
+        return None
 
     def _python(self, path, text):
         found = set()
         for m in PY_IMPORT.finditer(text):
             for name in m.group(1).split(","):
-                hit = self._py_lookup(name.strip())
-                if hit:
-                    found.add(hit)
-        here = PurePosixPath(path).parent
+                for root in self.py_roots:
+                    hit = self._py_file(root, name.strip())
+                    if hit:
+                        found.add(hit)
+                        break
+        here = str(PurePosixPath(path).parent)
+        here = "" if here == "." else here
         for m in PY_FROM.finditer(text):
-            dots, module, names = m.group(1), m.group(2), m.group(3)
+            dots, module, names = m.group(1), m.group(2), re.findall(r"\w+", m.group(3))
             if dots:  # relative import: resolve against this file's package
-                base = here
+                base = PurePosixPath(here)
                 for _ in range(len(dots) - 1):
                     base = base.parent
-                stem = str(base / module.replace(".", "/")) if module else str(base)
-                stem = stem.lstrip("./") if stem != "." else ""
-                for cand in (stem + ".py", stem + "/__init__.py"):
-                    if cand in self.tracked:
-                        found.add(cand)
-                if not module:
-                    for name in re.findall(r"\w+", names):
-                        cand = f"{stem}/{name}.py" if stem else f"{name}.py"
-                        if cand in self.tracked:
-                            found.add(cand)
+                bases = ["" if str(base) == "." else str(base)]
             else:
-                hit = self._py_lookup(module)
+                bases = self.py_roots
+            for base in bases:
+                hit = self._py_file(base, module) if module else None
+                subs = {self._py_file(base, f"{module}.{n}" if module else n) for n in names} - {None}
+                if not module and not subs:  # `from . import name` where name lives in __init__.py
+                    hit = self._py_file(base, "") if base else None
                 if hit:
                     found.add(hit)
-                for name in re.findall(r"\w+", names):  # from pkg import submodule
-                    sub = self._py_lookup(f"{module}.{name}")
-                    if sub:
-                        found.add(sub)
+                found |= subs
+                if hit or subs:
+                    break
         return found
 
     def _js(self, path, text):
@@ -255,9 +344,9 @@ def mermaid(changed, edges):
 # ---------------------------------------------------------------- facts
 
 def facts(repo, base=None):
-    repo = git(repo, "rev-parse", "--show-toplevel").strip()
+    repo = repo_root(repo)
     files = changed_files(repo, base)
-    tracked = [p for p in git(repo, "ls-files").splitlines() if language(p)]
+    tracked = [p for p in git(repo, "ls-files", "-z").split("\0") if p and language(p)]
     tracked += [p for p, f in files.items() if f["status"] != "deleted" and language(p) and p not in tracked]
     resolver = Resolver(repo, tracked)
 
@@ -286,17 +375,161 @@ def facts(repo, base=None):
             "old_path": f["old_path"],
             "language": language(path),
             "lines": f["lines"],
+            "binary": f.get("binary", False),
             "uses": sorted(uses.get(path, ())),
             "used_by": sorted(used_by.get(path, ())),
         })
     return {
         "repo": repo,
         "base": base,
-        "head": git(repo, "rev-parse", "HEAD").strip(),
+        "head": (git(repo, "rev-parse", "HEAD", check=False) or "").strip() or None,
         "files": out_files,
         "edges": [list(e) for e in sorted(edges)],
         "mermaid": mermaid(live, edges),
     }
+
+
+# ---------------------------------------------------------------- records
+
+LINK = re.compile(r'\[([^\]]*)\]\((/[^)\s#]+)#L(\d+)(?:-L(\d+))?(?:\s+"h:([0-9a-f]+)")?\)')
+WHY_HEADING = re.compile(r"^##\s+Why each part exists\s*$", re.M)
+MAX_SENTENCE_WORDS = 30
+AI_TELLS = [
+    "seamless", "robust", "leverage", "delve", "utilize", "cutting-edge",
+    "game-changer", "it's worth noting", "in today's", "not just", "\u2014",
+]
+
+
+def fingerprint(lines):
+    text = "\n".join(line.rstrip() for line in lines)
+    return hashlib.sha1(text.encode("utf-8")).hexdigest()[:10]
+
+
+def file_lines(repo, path):
+    try:
+        with open(os.path.join(repo, path), encoding="utf-8", errors="replace") as fh:
+            return fh.read().splitlines()
+    except OSError:
+        return None
+
+
+def find_blocks(lines, want, size):
+    """1-based starts of every block of `size` lines whose fingerprint is `want`."""
+    return [start + 1 for start in range(len(lines) - size + 1)
+            if fingerprint(lines[start:start + size]) == want]
+
+
+def find_block(lines, want, size):
+    """The start of the one matching block, or None when there are none or several.
+
+    A block that appears twice (a lone brace, a blank line) cannot say where it went.
+    """
+    hits = find_blocks(lines, want, size)
+    return hits[0] if len(hits) == 1 else None
+
+
+def links(text):
+    for m in LINK.finditer(text):
+        start = int(m.group(3))
+        end = int(m.group(4) or start)
+        yield {
+            "match": m,
+            "label": m.group(1),
+            "path": m.group(2).lstrip("/"),
+            "start": start,
+            "end": end,
+            "hash": m.group(5),
+        }
+
+
+def link_text(link, start, end, digest):
+    rng = f"L{start}" if start == end else f"L{start}-L{end}"
+    label = f"{link['path']}:{start}" if start == end else f"{link['path']}:{start}-{end}"
+    return f'[{label}](/{link["path"]}#{rng} "h:{digest}")'
+
+
+def stamp(repo, record_path):
+    """Add fingerprints to unstamped links. Returns the list of problems that stopped a stamp."""
+    with open(record_path, encoding="utf-8") as fh:
+        text = fh.read()
+    problems, out, last = [], [], 0
+    for link in links(text):
+        m = link["match"]
+        out.append(text[last:m.start()])
+        last = m.end()
+        lines = file_lines(repo, link["path"])
+        if link["hash"]:
+            out.append(m.group(0))
+        elif lines is None:
+            problems.append(f"{link['path']}: file not found")
+            out.append(m.group(0))
+        elif link["start"] < 1 or link["end"] > len(lines) or link["start"] > link["end"]:
+            problems.append(f"{link['path']}:{link['start']}-{link['end']}: outside the file ({len(lines)} lines)")
+            out.append(m.group(0))
+        else:
+            digest = fingerprint(lines[link["start"] - 1:link["end"]])
+            out.append(link_text(link, link["start"], link["end"], digest))
+    out.append(text[last:])
+    with open(record_path, "w", encoding="utf-8") as fh:
+        fh.write("".join(out))
+    return problems
+
+
+def sentences(text):
+    text = re.sub(r"\[[^\]]*\]\([^)]*\)", "", text)  # links are citations, not prose
+    text = re.sub(r"`[^`]*`", "code", text)
+    text = re.sub(r"^\s*(?:[-*+]|\d+\.)\s+", "", text, flags=re.M)  # list markers
+    return [s.strip() for s in re.split(r"(?<=[.!?])\s+|\n+", text) if s.strip()]
+
+
+def check(repo, record_path, coverage=False, base=None):
+    """Return a list of problems with one record. Empty means it passes."""
+    with open(record_path, encoding="utf-8") as fh:
+        text = fh.read()
+    name = os.path.relpath(record_path, repo)
+    problems = []
+    found = list(links(text))
+    if not found:
+        problems.append(f"{name}: no code links")
+    for link in found:
+        where = f"{name}: {link['path']}:{link['start']}-{link['end']}"
+        lines = file_lines(repo, link["path"])
+        size = link["end"] - link["start"] + 1
+        if lines is None:
+            problems.append(f"{where}: file not found")
+        elif link["start"] < 1 or link["end"] > len(lines) or size < 1:
+            problems.append(f"{where}: outside the file ({len(lines)} lines)")
+        elif not link["hash"]:
+            problems.append(f"{where}: not stamped; run `bodha.py stamp`")
+        elif fingerprint(lines[link["start"] - 1:link["end"]]) != link["hash"]:
+            hits = find_blocks(lines, link["hash"], size)
+            if len(hits) == 1:
+                problems.append(f"{where}: code moved to lines {hits[0]}-{hits[0] + size - 1}")
+            elif hits:
+                problems.append(f"{where}: lines changed; the same text appears {len(hits)} times, "
+                                "so fix this link by hand")
+            else:
+                problems.append(f"{where}: code changed since this was written")
+    m = WHY_HEADING.search(text)
+    body = text[m.end():].split("\n## ", 1)[0] if m else text
+    for sentence in sentences(body):
+        words = len(sentence.split())
+        if words > MAX_SENTENCE_WORDS:
+            problems.append(f"{name}: sentence has {words} words (max {MAX_SENTENCE_WORDS}): {sentence[:60]}...")
+    lowered = text.lower()
+    for tell in AI_TELLS:
+        if tell in lowered:
+            problems.append(f"{name}: avoid {tell!r}")
+    if coverage:
+        cited = {link["path"] for link in found}
+        for f in facts(repo, base)["files"]:
+            if f["status"] != "deleted" and f["lines"] and f["path"] not in cited and not is_record(f["path"]):
+                problems.append(f"{name}: changed file not explained: {f['path']}")
+    return problems
+
+
+def is_record(path):
+    return path.startswith(".bodha/")
 
 
 def main(argv=None):
@@ -305,11 +538,32 @@ def main(argv=None):
     p_facts = sub.add_parser("facts", help="print exact facts about the current change as JSON")
     p_facts.add_argument("--base", help="compare HEAD with this ref; default is uncommitted work")
     p_facts.add_argument("--repo", default=".", help="path inside the git repo (default: .)")
+    p_stamp = sub.add_parser("stamp", help="fingerprint the code links in a record")
+    p_stamp.add_argument("record")
+    p_check = sub.add_parser("check", help="verify records still match the code")
+    p_check.add_argument("records", nargs="+")
+    p_check.add_argument("--coverage", action="store_true", help="every changed file must be linked")
+    p_check.add_argument("--base", help="with --coverage: compare HEAD with this ref")
     args = parser.parse_args(argv)
     if args.command == "facts":
         json.dump(facts(args.repo, args.base), sys.stdout, indent=2)
         sys.stdout.write("\n")
-    return 0
+        return 0
+    repo = repo_root(".")
+    for record in [args.record] if args.command == "stamp" else args.records:
+        if not os.path.isfile(record):
+            raise SystemExit(f"bodha: record not found: {record}")
+    if args.command == "stamp":
+        problems = stamp(repo, args.record)
+    else:
+        problems = []
+        for record in args.records:
+            problems += check(repo, record, args.coverage, args.base)
+    for problem in problems:
+        print(problem)
+    if not problems and args.command == "check":
+        print(f"ok: {len(args.records)} record(s)")
+    return 1 if problems else 0
 
 
 if __name__ == "__main__":

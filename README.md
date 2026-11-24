@@ -22,6 +22,17 @@ When your coding assistant finishes a piece of work, Bodha writes a short record
 
 It works with any coding assistant. It runs on your machine and sends your code nowhere.
 
+## Try it
+
+Copy `skills/bodha` into your coding assistant's skills folder. For Claude Code, that's `.claude/skills/bodha` in your project. Then, after a piece of work, ask: "write a bodha record".
+
+The script it uses needs only Python 3.9 or newer:
+
+```bash
+python3 skills/bodha/scripts/bodha.py facts            # what changed, and what it connects to
+python3 skills/bodha/scripts/bodha.py check .bodha/records/*.md   # are the records still true?
+```
+
 ## Status
 
-Early. Nothing to install yet.
+Early. Expect rough edges.
