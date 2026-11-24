@@ -1,0 +1,6841 @@
+{
+ "chi": {
+  "head": "c64ed7d6635f33a8b2feaff7dcfa55677023ac7d",
+  "language": "go",
+  "cases": [
+   {
+    "commit": "9fb4a15daa6d4ccd5e7286c1227d58872f89f4cb",
+    "later": "c64ed7d6635f33a8b2feaff7dcfa55677023ac7d",
+    "links": {
+     "seconds": 0.016556276000301295,
+     "ours": 31,
+     "truth": 31,
+     "both": 31,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "mux_test.go",
+      "lines": [
+       1785,
+       1804
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "tree.go",
+      "lines": [
+       74,
+       74
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "51c977c2da872d16d05531d5bc49ccd027599ce2",
+    "later": "9f8adb1aabaa8a91180a821111d3f8e668d1c0bf",
+    "links": {
+     "seconds": 0.019895945000371285,
+     "ours": 8,
+     "truth": 8,
+     "both": 8,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "middleware/request_id.go",
+      "lines": [
+       28,
+       28
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "middleware/request_id.go",
+      "lines": [
+       72,
+       72
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "middleware/request_id.go",
+      "lines": [
+       95,
+       95
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     }
+    ]
+   },
+   {
+    "commit": "563ab118626b47810852303c3a60c2106a6bc23c",
+    "later": "04f7f55a7b5ddb2ecd79a8d813b2256c1113b8a9",
+    "links": {
+     "seconds": 0.012730223999824375,
+     "ours": 36,
+     "truth": 36,
+     "both": 36,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "_examples/graceful/main.go",
+      "lines": [
+       5,
+       5
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "_examples/graceful/main.go",
+      "lines": [
+       21,
+       23
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "_examples/graceful/main.go",
+      "lines": [
+       25,
+       25
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "_examples/graceful/main.go",
+      "lines": [
+       27,
+       27
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "_examples/graceful/main.go",
+      "lines": [
+       32,
+       40
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "_examples/graceful/main.go",
+      "lines": [
+       59,
+       59
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     }
+    ]
+   },
+   {
+    "commit": "a52c582b532cd261dbedc4c811d809d6e024c1ff",
+    "later": "3a33ba578e0dd93444e0ff386cc26e665d92e31e",
+    "links": {
+     "seconds": 0.018860037000195007,
+     "ours": 80,
+     "truth": 80,
+     "both": 80,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "middleware/content_charset.go",
+      "lines": [
+       5,
+       5
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "middleware/content_charset.go",
+      "lines": [
+       33,
+       33
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "middleware/throttle_test.go",
+      "lines": [
+       40,
+       40
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "middleware/throttle_test.go",
+      "lines": [
+       78,
+       78
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "middleware/throttle_test.go",
+      "lines": [
+       111,
+       111
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "middleware/throttle_test.go",
+      "lines": [
+       126,
+       126
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "middleware/throttle_test.go",
+      "lines": [
+       164,
+       164
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "middleware/throttle_test.go",
+      "lines": [
+       184,
+       184
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "middleware/throttle_test.go",
+      "lines": [
+       286,
+       286
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "middleware/throttle_test.go",
+      "lines": [
+       308,
+       308
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "mux.go",
+      "lines": [
+       470,
+       473
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "mux_test.go",
+      "lines": [
+       1696,
+       1696
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "mux_test.go",
+      "lines": [
+       1700,
+       1700
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "tree.go",
+      "lines": [
+       331,
+       331
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "tree.go",
+      "lines": [
+       432,
+       432
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "tree.go",
+      "lines": [
+       771,
+       773
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "tree.go",
+      "lines": [
+       778,
+       778
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "9b9fb55def404397748a9fc7e044efe9db1d618e",
+    "later": "60755706125129a9f9dfb99ac22f7ba016a1b60c",
+    "links": {
+     "seconds": 0.014321376000225428,
+     "ours": 31,
+     "truth": 31,
+     "both": 31,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "tree.go",
+      "lines": [
+       653,
+       654
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "0265fcd786c95e79fe50423a35fa2770ef36683a",
+    "later": "46295d0582d9fe19194db1ab13ff74d01a02d7bb",
+    "links": {
+     "seconds": 0.013892752000174369,
+     "ours": 31,
+     "truth": 31,
+     "both": 31,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "context.go",
+      "lines": [
+       136,
+       138
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "context.go",
+      "lines": [
+       140,
+       141
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "context_test.go",
+      "lines": [
+       94,
+       104
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "cf537d4016bf258bd9bdbe0dccbfdeeac364423f",
+    "later": "c6e33a1a9dd43e2601e2e0447b838cb0a9a74856",
+    "links": {
+     "seconds": 0.012461065000024973,
+     "ours": 17,
+     "truth": 17,
+     "both": 17,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "middleware/throttle.go",
+      "lines": [
+       90,
+       102
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "middleware/throttle_test.go",
+      "lines": [
+       314,
+       330
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "9040e95a07b47df59d96f3cb0e4bac107a931d46",
+    "later": "c9744a3641452cfe4fbb9929ceb554659d6bd950",
+    "links": {
+     "seconds": 0.012196022000352968,
+     "ours": 9,
+     "truth": 9,
+     "both": 9,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "middleware/throttle_test.go",
+      "lines": [
+       202,
+       202
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "middleware/throttle_test.go",
+      "lines": [
+       204,
+       204
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "middleware/throttle_test.go",
+      "lines": [
+       206,
+       210
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "middleware/throttle_test.go",
+      "lines": [
+       213,
+       213
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "middleware/throttle_test.go",
+      "lines": [
+       215,
+       215
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "middleware/throttle_test.go",
+      "lines": [
+       220,
+       220
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "middleware/throttle_test.go",
+      "lines": [
+       222,
+       224
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "middleware/throttle_test.go",
+      "lines": [
+       228,
+       229
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "middleware/throttle_test.go",
+      "lines": [
+       231,
+       231
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "middleware/throttle_test.go",
+      "lines": [
+       233,
+       233
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "middleware/throttle_test.go",
+      "lines": [
+       235,
+       237
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "middleware/throttle_test.go",
+      "lines": [
+       240,
+       257
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "middleware/throttle_test.go",
+      "lines": [
+       260,
+       262
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     }
+    ]
+   },
+   {
+    "commit": "d12cc49622f31a01c6cceea7cdb62f647660102c",
+    "later": "fff8bb28cbeb658c3c916aff02a780b89532841e",
+    "links": {
+     "seconds": 0.01624990800019077,
+     "ours": 93,
+     "truth": 93,
+     "both": 93,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "mux.go",
+      "lines": [
+       473,
+       475
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     },
+     {
+      "path": "pattern.go",
+      "lines": [
+       1,
+       16
+      ],
+      "verdict": "missing",
+      "truth": "changed",
+      "plain_same": false
+     },
+     {
+      "path": "pattern_fallback.go",
+      "lines": [
+       1,
+       17
+      ],
+      "verdict": "missing",
+      "truth": "changed",
+      "plain_same": false
+     },
+     {
+      "path": "pattern_test.go",
+      "lines": [
+       1,
+       56
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "1c2d011f59c4b2fc2127f308f2b4171db2567f19",
+    "later": "7f9b7448f51d28804fac98c0a17bc2a7cec1079f",
+    "links": {
+     "seconds": 0.01851646199975221,
+     "ours": 15,
+     "truth": 15,
+     "both": 15,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "middleware/url_format.go",
+      "lines": [
+       66,
+       68
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     }
+    ]
+   },
+   {
+    "commit": "78591377377c708fc96f26e51320cf378930b9d2",
+    "later": "167e1e3bd039d060696b99c8da4e876ae04f42c1",
+    "links": {
+     "seconds": 0.01659128099981899,
+     "ours": 31,
+     "truth": 31,
+     "both": 31,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "mux.go",
+      "lines": [
+       110,
+       111
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "mux.go",
+      "lines": [
+       122,
+       122
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "mux_test.go",
+      "lines": [
+       671,
+       679
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "80d8da2a18da3e307518f6fc3abaac2aa15b4d30",
+    "later": "3d1777a1ef8881f7d1da0b02c76ca8f0a29cd2bc",
+    "links": {
+     "seconds": 0.014293309000095178,
+     "ours": 7,
+     "truth": 7,
+     "both": 7,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "_examples/pathvalue/main.go",
+      "lines": [
+       1,
+       25
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     }
+    ]
+   },
+   {
+    "commit": "23c395f8524a30334126ca16fb4d37b88745b9b9",
+    "later": "b1c9ab47626cc46b34393ad4d35779c4363c4e1e",
+    "links": {
+     "seconds": 0.0159955109998009,
+     "ours": 30,
+     "truth": 30,
+     "both": 30,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "chi.go",
+      "lines": [
+       40,
+       40
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "e235052c10146fb724439442fc9d9a23e19fe931",
+    "later": "50ef4e4c311ff0c31e12e97e4e9f186b4cd0758d",
+    "links": {
+     "seconds": 0.01610435599968696,
+     "ours": 46,
+     "truth": 46,
+     "both": 46,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "middleware/content_charset.go",
+      "lines": [
+       43,
+       46
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "middleware/content_type.go",
+      "lines": [
+       34,
+       35
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "mux.go",
+      "lines": [
+       110,
+       111
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     },
+     {
+      "path": "mux.go",
+      "lines": [
+       121,
+       122
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "1be7ad938cc9c5b39a9dea01a5c518848928ab65",
+    "later": "77074b34b9396eed9faf73c2a484c775356b33ba",
+    "links": {
+     "seconds": 0.015022678000150336,
+     "ours": 22,
+     "truth": 22,
+     "both": 22,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "middleware/strip.go",
+      "lines": [
+       6,
+       6
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "middleware/strip.go",
+      "lines": [
+       51,
+       52
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     },
+     {
+      "path": "middleware/strip.go",
+      "lines": [
+       54,
+       54
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "middleware/strip.go",
+      "lines": [
+       56,
+       56
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "middleware/strip_test.go",
+      "lines": [
+       156,
+       156
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "middleware/strip_test.go",
+      "lines": [
+       168,
+       168
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     }
+    ]
+   }
+  ]
+ },
+ "click": {
+  "head": "e38188e9e205005d5af5f9e59df51904c984586a",
+  "language": "python",
+  "cases": [
+   {
+    "commit": "1b524bb30d0bd39528369c7029b9296e7663cf19",
+    "later": "c3535905c77a29afc84861b29d3ad366ce5451bd",
+    "links": {
+     "seconds": 0.03492652500017357,
+     "ours": 20,
+     "truth": 20,
+     "both": 20,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "src/click/core.py",
+      "lines": [
+       2375,
+       2376
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "src/click/core.py",
+      "lines": [
+       2554,
+       2559
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     },
+     {
+      "path": "tests/test_options.py",
+      "lines": [
+       534,
+       549
+      ],
+      "verdict": "changed",
+      "truth": "unchanged",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "0e0c00324a5af35f8995c7ff88df67b0f5594a58",
+    "later": "4e869f3a172a58df077932dc80b130cdf4ba9774",
+    "links": {
+     "seconds": 0.022986056999798166,
+     "ours": 10,
+     "truth": 10,
+     "both": 10,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "src/click/testing.py",
+      "lines": [
+       21,
+       22
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "src/click/testing.py",
+      "lines": [
+       70,
+       102
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "src/click/testing.py",
+      "lines": [
+       141,
+       160
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "src/click/testing.py",
+      "lines": [
+       166,
+       167
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "src/click/testing.py",
+      "lines": [
+       177,
+       177
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "src/click/testing.py",
+      "lines": [
+       185,
+       193
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "src/click/testing.py",
+      "lines": [
+       204,
+       208
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "src/click/testing.py",
+      "lines": [
+       226,
+       227
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "src/click/testing.py",
+      "lines": [
+       230,
+       232
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "src/click/testing.py",
+      "lines": [
+       267,
+       267
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "src/click/testing.py",
+      "lines": [
+       269,
+       269
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "src/click/testing.py",
+      "lines": [
+       276,
+       276
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "src/click/testing.py",
+      "lines": [
+       281,
+       287
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "src/click/testing.py",
+      "lines": [
+       289,
+       289
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "src/click/testing.py",
+      "lines": [
+       306,
+       306
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "src/click/testing.py",
+      "lines": [
+       310,
+       310
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "src/click/testing.py",
+      "lines": [
+       323,
+       323
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     },
+     {
+      "path": "src/click/testing.py",
+      "lines": [
+       326,
+       332
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "src/click/testing.py",
+      "lines": [
+       388,
+       388
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "src/click/testing.py",
+      "lines": [
+       437,
+       444
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "src/click/testing.py",
+      "lines": [
+       501,
+       502
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "src/click/testing.py",
+      "lines": [
+       508,
+       508
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "tests/test_termui.py",
+      "lines": [
+       249,
+       249
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "tests/test_testing.py",
+      "lines": [
+       304,
+       307
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "tests/test_testing.py",
+      "lines": [
+       309,
+       309
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "948d7a707a0abda8ce0a1b39ba87390f11ffcd5e",
+    "later": "0039359443e73ab1034c63a1f6d58aba22c0ebc8",
+    "links": {
+     "seconds": 0.024672072999692318,
+     "ours": 28,
+     "truth": 28,
+     "both": 28,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "src/click/core.py",
+      "lines": [
+       2671,
+       2692
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "src/click/core.py",
+      "lines": [
+       2706,
+       2709
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "src/click/core.py",
+      "lines": [
+       2754,
+       2754
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "src/click/core.py",
+      "lines": [
+       2764,
+       2764
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "src/click/core.py",
+      "lines": [
+       2767,
+       2767
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "src/click/core.py",
+      "lines": [
+       2769,
+       2769
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "src/click/types.py",
+      "lines": [
+       1098,
+       1104
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "tests/test_options.py",
+      "lines": [
+       319,
+       319
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "tests/test_options.py",
+      "lines": [
+       335,
+       335
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "tests/test_options.py",
+      "lines": [
+       344,
+       344
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "tests/test_options.py",
+      "lines": [
+       360,
+       360
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "tests/test_options.py",
+      "lines": [
+       748,
+       748
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "tests/test_options.py",
+      "lines": [
+       765,
+       765
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "tests/test_options.py",
+      "lines": [
+       783,
+       783
+      ],
+      "verdict": "ambiguous",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "tests/test_options.py",
+      "lines": [
+       792,
+       792
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "tests/test_options.py",
+      "lines": [
+       809,
+       809
+      ],
+      "verdict": "ambiguous",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "tests/test_options.py",
+      "lines": [
+       820,
+       820
+      ],
+      "verdict": "ambiguous",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "tests/test_options.py",
+      "lines": [
+       826,
+       826
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "tests/test_options.py",
+      "lines": [
+       828,
+       837
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "tests/test_options.py",
+      "lines": [
+       840,
+       840
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "tests/test_options.py",
+      "lines": [
+       843,
+       843
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "a6e0d2936891030f5092c9869c7391104f6721d9",
+    "later": "fc6c7c47edd6110b6bd5a1a5297b2035214b0cd1",
+    "links": {
+     "seconds": 0.02312932999984696,
+     "ours": 21,
+     "truth": 21,
+     "both": 21,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "src/click/core.py",
+      "lines": [
+       2798,
+       2803
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     },
+     {
+      "path": "src/click/core.py",
+      "lines": [
+       2812,
+       2812
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "tests/test_termui.py",
+      "lines": [
+       450,
+       461
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "1a4d8c1bb1e8f8e214ede7223bd2c05dc2ce006a",
+    "later": "5b9630f50fde938b72ad8c99542efe3a6f5717e2",
+    "links": {
+     "seconds": 0.022230058999866742,
+     "ours": 11,
+     "truth": 11,
+     "both": 11,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "src/click/types.py",
+      "lines": [
+       262,
+       268
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     },
+     {
+      "path": "tests/test_options.py",
+      "lines": [
+       929,
+       964
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "471c20a5955b8449d97e90c5d4db654022d0f2a2",
+    "later": "2468b70997a6ec27ced4b4867954c90da3f92075",
+    "links": {
+     "seconds": 0.021877827000025718,
+     "ours": 19,
+     "truth": 19,
+     "both": 19,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "src/click/core.py",
+      "lines": [
+       1674,
+       1674
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "15959d92fd88d929e2eaecf25dffd1d35fbcd7fb",
+    "later": "1339fd3323357119a9c7a6326c788f80295954ce",
+    "links": {
+     "seconds": 0.028369329000270227,
+     "ours": 77,
+     "truth": 76,
+     "both": 76,
+     "missed": [],
+     "extra": [
+      [
+       "tests/test_imports.py",
+       "src/click/__init__.py"
+      ]
+     ]
+    },
+    "staleness": [
+     {
+      "path": "src/click/__init__.py",
+      "lines": [
+       7,
+       7
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "src/click/_termui_impl.py",
+      "lines": [
+       6,
+       6
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "src/click/core.py",
+      "lines": [
+       660,
+       662
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "src/click/core.py",
+      "lines": [
+       667,
+       667
+      ],
+      "verdict": "ambiguous",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "src/click/core.py",
+      "lines": [
+       728,
+       728
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "src/click/core.py",
+      "lines": [
+       731,
+       731
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "src/click/core.py",
+      "lines": [
+       1226,
+       1226
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "src/click/core.py",
+      "lines": [
+       1236,
+       1236
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "src/click/core.py",
+      "lines": [
+       1533,
+       1533
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "src/click/core.py",
+      "lines": [
+       1538,
+       1538
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "src/click/core.py",
+      "lines": [
+       1582,
+       1582
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "src/click/core.py",
+      "lines": [
+       1587,
+       1587
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "src/click/core.py",
+      "lines": [
+       2142,
+       2144
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "src/click/core.py",
+      "lines": [
+       2149,
+       2149
+      ],
+      "verdict": "ambiguous",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "src/click/core.py",
+      "lines": [
+       2755,
+       2757
+      ],
+      "verdict": "moved",
+      "truth": "changed",
+      "plain_same": false
+     },
+     {
+      "path": "src/click/core.py",
+      "lines": [
+       2762,
+       2762
+      ],
+      "verdict": "ambiguous",
+      "truth": "changed",
+      "plain_same": false
+     },
+     {
+      "path": "src/click/decorators.py",
+      "lines": [
+       138,
+       138
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "src/click/decorators.py",
+      "lines": [
+       148,
+       148
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "src/click/decorators.py",
+      "lines": [
+       158,
+       158
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "src/click/decorators.py",
+      "lines": [
+       165,
+       165
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "src/click/decorators.py",
+      "lines": [
+       263,
+       263
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "src/click/decorators.py",
+      "lines": [
+       273,
+       273
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "src/click/decorators.py",
+      "lines": [
+       283,
+       283
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "src/click/decorators.py",
+      "lines": [
+       290,
+       290
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "src/click/globals.py",
+      "lines": [
+       13,
+       13
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     }
+    ]
+   },
+   {
+    "commit": "a3277513d7340d8a0e29076fe2769a8837f756ae",
+    "later": "04ef3a6f473deb2499721a8d11f92a7d2c0912f2",
+    "links": {
+     "seconds": 0.023930958000164537,
+     "ours": 19,
+     "truth": 19,
+     "both": 19,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "src/click/core.py",
+      "lines": [
+       762,
+       764
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "f467dd3aefc3f01563e20e649d0d3c3ba978325e",
+    "later": "beb4c356844f62f501ead054f947f05313ca2e2b",
+    "links": {
+     "seconds": 0.021270602999720722,
+     "ours": 36,
+     "truth": 35,
+     "both": 35,
+     "missed": [],
+     "extra": [
+      [
+       "tests/test_imports.py",
+       "src/click/__init__.py"
+      ]
+     ]
+    },
+    "staleness": [
+     {
+      "path": "src/click/__init__.py",
+      "lines": [
+       73,
+       73
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "08ecfd0e7c238a2444886d239de6d0e9d83530ec",
+    "later": "9982faee85f2715a9cde03639f8c0382561c09ce",
+    "links": {
+     "seconds": 0.02237510500026474,
+     "ours": 10,
+     "truth": 10,
+     "both": 10,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "src/click/types.py",
+      "lines": [
+       727,
+       727
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     },
+     {
+      "path": "src/click/types.py",
+      "lines": [
+       880,
+       880
+      ],
+      "verdict": "moved",
+      "truth": "changed",
+      "plain_same": false
+     },
+     {
+      "path": "src/click/types.py",
+      "lines": [
+       889,
+       889
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "8b48450d5d63c747600e069d4c3e2274f41c8360",
+    "later": "82089af2e66f5150edd1355f390f7b5e4028aeff",
+    "links": {
+     "seconds": 0.02347992900013196,
+     "ours": 7,
+     "truth": 7,
+     "both": 7,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "src/click/parser.py",
+      "lines": [
+       303,
+       303
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "27d12bd7fbe61fcfa6d572902b01b33f6c8e0983",
+    "later": "4ffa1ef3b6d23208f65ac54f688f02856aa0d660",
+    "links": {
+     "seconds": 0.02237000100012665,
+     "ours": 34,
+     "truth": 33,
+     "both": 33,
+     "missed": [],
+     "extra": [
+      [
+       "tests/test_imports.py",
+       "src/click/__init__.py"
+      ]
+     ]
+    },
+    "staleness": [
+     {
+      "path": "src/click/__init__.py",
+      "lines": [
+       75,
+       75
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "b700cf61962d669d9610226e3f08a0dfd423e51f",
+    "later": "b5464b7e065bdfd952b1532880941f1be07e4e2b",
+    "links": {
+     "seconds": 0.02171813899985864,
+     "ours": 35,
+     "truth": 34,
+     "both": 34,
+     "missed": [],
+     "extra": [
+      [
+       "tests/test_imports.py",
+       "src/click/__init__.py"
+      ]
+     ]
+    },
+    "staleness": [
+     {
+      "path": "docs/conf.py",
+      "lines": [
+       14,
+       14
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "src/click/__init__.py",
+      "lines": [
+       75,
+       75
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "21e35874e7d6e829a8093fc720ec4cf51020b79e",
+    "later": "88328fc8743d43566081d9f17acad5f5552f5a87",
+    "links": {
+     "seconds": 0.029177039999922272,
+     "ours": 13,
+     "truth": 13,
+     "both": 13,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "src/click/utils.py",
+      "lines": [
+       348,
+       348
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     },
+     {
+      "path": "src/click/utils.py",
+      "lines": [
+       354,
+       355
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "1cb86096124299579156f2c983efe05585f1a01b",
+    "later": "fde47b4b4f978f179b9dff34583cb2b99021f482",
+    "links": {
+     "seconds": 0.02725260099987281,
+     "ours": 16,
+     "truth": 16,
+     "both": 16,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "src/click/core.py",
+      "lines": [
+       2014,
+       2022
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     },
+     {
+      "path": "tests/test_options.py",
+      "lines": [
+       120,
+       133
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     }
+    ]
+   }
+  ]
+ },
+ "cobra": {
+  "head": "adbc8813901bba65827259daa8e22ff94ec1f30e",
+  "language": "go",
+  "cases": [
+   {
+    "commit": "511af59cb3602540a636d8f5ed52f09e60804ce1",
+    "later": "746ef07158728502482cea9f880a6f4b21ef29a9",
+    "links": {
+     "seconds": 0.020100206999813963,
+     "ours": 56,
+     "truth": 56,
+     "both": 56,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "doc/man_docs_test.go",
+      "lines": [
+       170,
+       170
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "doc/man_docs_test.go",
+      "lines": [
+       221,
+       221
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "doc/md_docs_test.go",
+      "lines": [
+       96,
+       96
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "doc/md_docs_test.go",
+      "lines": [
+       112,
+       112
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "doc/rest_docs_test.go",
+      "lines": [
+       83,
+       83
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "doc/rest_docs_test.go",
+      "lines": [
+       99,
+       99
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "doc/yaml_docs_test.go",
+      "lines": [
+       60,
+       60
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "doc/yaml_docs_test.go",
+      "lines": [
+       87,
+       87
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     }
+    ]
+   },
+   {
+    "commit": "756ba6dad61458cbbf7abecfc502d230574c57d2",
+    "later": "f2878bab8c96afd6e36968af96343b35dbb82a82",
+    "links": {
+     "seconds": 0.01814412000021548,
+     "ours": 11,
+     "truth": 11,
+     "both": 11,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "completions.go",
+      "lines": [
+       404,
+       406
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "371ae25d2c82e519feb48c82d142e6a696fd06dd",
+    "later": "85c12c2201a7d2bb8d2a731d41cfd8557a025c90",
+    "links": {
+     "seconds": 0.016853034000178013,
+     "ours": 11,
+     "truth": 11,
+     "both": 11,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "command.go",
+      "lines": [
+       284,
+       284
+      ],
+      "verdict": "ambiguous",
+      "truth": "unchanged",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "e94f6d0dd9a5e5738dca6bce03c4b1207ffbc0ec",
+    "later": "61968e893eee2f27696c2fbc8e34fa5c4afaf7c4",
+    "links": {
+     "seconds": 0.018150231999698008,
+     "ours": 11,
+     "truth": 11,
+     "both": 11,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": []
+   },
+   {
+    "commit": "8003b74a10ef0d0d84fe3c408d3939d86fdeb210",
+    "later": "10d4b48a79be3d4e89e6c45cb59f4d32a3d2ae19",
+    "links": {
+     "seconds": 0.02192586000001029,
+     "ours": 22,
+     "truth": 22,
+     "both": 22,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "command.go",
+      "lines": [
+       878,
+       878
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "completions.go",
+      "lines": [
+       301,
+       301
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "5c2c1d627d35a00153764a3d37400efc66eaca1c",
+    "later": "88b30ab89da2d0d0abb153818746c5a2d30eccec",
+    "links": {
+     "seconds": 0.014156096000078833,
+     "ours": 11,
+     "truth": 11,
+     "both": 11,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "flag_groups.go",
+      "lines": [
+       26,
+       28
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "flag_groups.go",
+      "lines": [
+       40,
+       40
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "flag_groups.go",
+      "lines": [
+       56,
+       56
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "flag_groups.go",
+      "lines": [
+       73,
+       73
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "flag_groups.go",
+      "lines": [
+       94,
+       96
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "flag_groups.go",
+      "lines": [
+       235,
+       237
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     }
+    ]
+   },
+   {
+    "commit": "6b5f577ebce858ee70fcdd1f062ea3af4b1c03ab",
+    "later": "117698a604b65e80a1ad5b76df67b604bcd992e0",
+    "links": {
+     "seconds": 0.016495066000061342,
+     "ours": 48,
+     "truth": 48,
+     "both": 48,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "bash_completions.go",
+      "lines": [
+       600,
+       609
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "command_test.go",
+      "lines": [
+       2780,
+       2780
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "doc/man_docs.go",
+      "lines": [
+       136,
+       136
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "doc/util.go",
+      "lines": [
+       43,
+       43
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "powershell_completions.go",
+      "lines": [
+       31,
+       32
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     }
+    ]
+   },
+   {
+    "commit": "bd914e58d69d65e494b45bdb40e90ca816b92fcc",
+    "later": "e2dd29ddc39acacf3af13013b06e1fe58b5c3599",
+    "links": {
+     "seconds": 0.020377961000122014,
+     "ours": 0,
+     "truth": 0,
+     "both": 0,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "command_test.go",
+      "lines": [
+       21,
+       21
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "command_test.go",
+      "lines": [
+       2095,
+       2095
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "command_test.go",
+      "lines": [
+       2100,
+       2100
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "1f80fa2e23cc550c131e8a54dc72d11b265c6fcf",
+    "later": "062989255670f5e100abf70fa5e291a394915f89",
+    "links": {
+     "seconds": 0.020700425000086398,
+     "ours": 30,
+     "truth": 30,
+     "both": 30,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "doc/md_docs.go",
+      "lines": [
+       131,
+       131
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "doc/rest_docs.go",
+      "lines": [
+       143,
+       143
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     }
+    ]
+   },
+   {
+    "commit": "4fb0a66a3436bd34b03b858c729404e99cd3124f",
+    "later": "c8289c10302063b9a2e26357e7e0f0bb599f29ce",
+    "links": {
+     "seconds": 0.02399203300001318,
+     "ours": 11,
+     "truth": 11,
+     "both": 11,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "command.go",
+      "lines": [
+       157,
+       157
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "command.go",
+      "lines": [
+       160,
+       160
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "command.go",
+      "lines": [
+       1664,
+       1664
+      ],
+      "verdict": "ambiguous",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "command.go",
+      "lines": [
+       1678,
+       1678
+      ],
+      "verdict": "ambiguous",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "command.go",
+      "lines": [
+       1706,
+       1706
+      ],
+      "verdict": "ambiguous",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "command.go",
+      "lines": [
+       1732,
+       1732
+      ],
+      "verdict": "ambiguous",
+      "truth": "unchanged",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "0dec88e7931d4c5d5583e69b12e245741d9f1353",
+    "later": "4af7b64d31989e78e86d65304f693a6d9c77c932",
+    "links": {
+     "seconds": 0.01996712199979811,
+     "ours": 0,
+     "truth": 0,
+     "both": 0,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "cobra_test.go",
+      "lines": [
+       43,
+       224
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "a73b9c391a9489d20f5ee1480e75d3b99fc8c7e2",
+    "later": "f98cf4216d3cb5235e6e0cd00ee00959deb1dc65",
+    "links": {
+     "seconds": 0.019765281000218238,
+     "ours": 11,
+     "truth": 11,
+     "both": 11,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "command.go",
+      "lines": [
+       1444,
+       1444
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     },
+     {
+      "path": "command.go",
+      "lines": [
+       1446,
+       1446
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "command.go",
+      "lines": [
+       1448,
+       1448
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "command_test.go",
+      "lines": [
+       373,
+       392
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "df547f5fc6ee86071f73c36c16afd885bb4e3f28",
+    "later": "0d417d8f77c3bfe2de281cce36ca9bea807aa00c",
+    "links": {
+     "seconds": 0.015747842000109813,
+     "ours": 11,
+     "truth": 11,
+     "both": 11,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "command.go",
+      "lines": [
+       1190,
+       1191
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     },
+     {
+      "path": "command.go",
+      "lines": [
+       1194,
+       1194
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "command.go",
+      "lines": [
+       1240,
+       1240
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     },
+     {
+      "path": "command.go",
+      "lines": [
+       1431,
+       1434
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     },
+     {
+      "path": "command.go",
+      "lines": [
+       1650,
+       1650
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     },
+     {
+      "path": "command.go",
+      "lines": [
+       1664,
+       1664
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     },
+     {
+      "path": "command.go",
+      "lines": [
+       1678,
+       1678
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     },
+     {
+      "path": "command.go",
+      "lines": [
+       1705,
+       1705
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     },
+     {
+      "path": "command.go",
+      "lines": [
+       1733,
+       1733
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     },
+     {
+      "path": "command.go",
+      "lines": [
+       1746,
+       1746
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     },
+     {
+      "path": "command.go",
+      "lines": [
+       1748,
+       1748
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     },
+     {
+      "path": "command.go",
+      "lines": [
+       1865,
+       1865
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     },
+     {
+      "path": "command_test.go",
+      "lines": [
+       374,
+       374
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     },
+     {
+      "path": "command_test.go",
+      "lines": [
+       390,
+       391
+      ],
+      "verdict": "changed",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "command_test.go",
+      "lines": [
+       399,
+       407
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "e63925d3216142ba2c8d7641d729c6c15f4433e7",
+    "later": "40b5bc1437a564fc795d388b23835e84f54cd1d1",
+    "links": {
+     "seconds": 0.02177494600027785,
+     "ours": 22,
+     "truth": 22,
+     "both": 22,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "active_help.go",
+      "lines": [
+       26,
+       27
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "active_help.go",
+      "lines": [
+       59,
+       59
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "completions.go",
+      "lines": [
+       20,
+       21
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "completions.go",
+      "lines": [
+       216,
+       221
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "completions.go",
+      "lines": [
+       909,
+       939
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "completions_test.go",
+      "lines": [
+       21,
+       21
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "completions_test.go",
+      "lines": [
+       3521,
+       3711
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "3d8ac432bdad89db04ab0890754b2444d7b4e1cf",
+    "later": "5f9c40898e795a9fb0fd5ca83b6e05c3720523d1",
+    "links": {
+     "seconds": 0.01652548099991691,
+     "ours": 66,
+     "truth": 66,
+     "both": 66,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "args.go",
+      "lines": [
+       55,
+       55
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "args.go",
+      "lines": [
+       57,
+       57
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "bash_completions.go",
+      "lines": [
+       624,
+       624
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "command.go",
+      "lines": [
+       709,
+       709
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "command.go",
+      "lines": [
+       757,
+       757
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "command.go",
+      "lines": [
+       759,
+       759
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "command.go",
+      "lines": [
+       761,
+       761
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "command.go",
+      "lines": [
+       764,
+       764
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "completions.go",
+      "lines": [
+       215,
+       216
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "completions.go",
+      "lines": [
+       218,
+       220
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "completions.go",
+      "lines": [
+       224,
+       224
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "completions.go",
+      "lines": [
+       231,
+       231
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "completions.go",
+      "lines": [
+       240,
+       241
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "completions.go",
+      "lines": [
+       247,
+       247
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "flag_groups.go",
+      "lines": [
+       133,
+       133
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "flag_groups.go",
+      "lines": [
+       256,
+       256
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "flag_groups.go",
+      "lines": [
+       258,
+       258
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "flag_groups.go",
+      "lines": [
+       260,
+       260
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "flag_groups.go",
+      "lines": [
+       266,
+       266
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     }
+    ]
+   }
+  ]
+ },
+ "express": {
+  "head": "43fca52d28a422c8be48fd489cbd4f2d6152bab6",
+  "language": "js",
+  "cases": [
+   {
+    "commit": "6c4249feec8ab40631817c8e7001baf2ed022224",
+    "later": "6389ae5e397acf28dd66765fbcd9c487f7a61e17",
+    "links": {
+     "seconds": 0.021876463999888074,
+     "ours": 3,
+     "truth": 3,
+     "both": 3,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "examples/auth/index.js",
+      "lines": [
+       41,
+       41
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "examples/ejs/index.js",
+      "lines": [
+       38,
+       38
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "examples/route-middleware/index.js",
+      "lines": [
+       18,
+       18
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     }
+    ]
+   },
+   {
+    "commit": "b4ab7d65d7724d9309b6faaaf82ad492da2a6d35",
+    "later": "a419aa7350389a275ab45fde2e849ed1f02449ef",
+    "links": {
+     "seconds": 0.01894243600008849,
+     "ours": 0,
+     "truth": 0,
+     "both": 0,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "test/res.type.js",
+      "lines": [
+       45,
+       111
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "test/res.type.js",
+      "lines": [
+       114,
+       115
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     }
+    ]
+   },
+   {
+    "commit": "9c85a25c02e83ad16e1561d02c8ede652f0ef15b",
+    "later": "8c2fcfcb7d37c9c2e89363b7b86a092768c3a8a3",
+    "links": {
+     "seconds": 0.018493102999855182,
+     "ours": 1,
+     "truth": 1,
+     "both": 1,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "test/res.location.js",
+      "lines": [
+       49,
+       49
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     }
+    ]
+   },
+   {
+    "commit": "d12772393c8249666e0fcc11e298f48ce4632a11",
+    "later": "7ef98448f8b38099ab1ded55e458538ad47a51e7",
+    "links": {
+     "seconds": 0.020904339000026084,
+     "ours": 0,
+     "truth": 0,
+     "both": 0,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "examples/search/index.js",
+      "lines": [
+       19,
+       21
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "examples/search/index.js",
+      "lines": [
+       25,
+       27
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "examples/search/index.js",
+      "lines": [
+       29,
+       31
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "examples/search/index.js",
+      "lines": [
+       33,
+       33
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "examples/search/index.js",
+      "lines": [
+       35,
+       46
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "examples/search/index.js",
+      "lines": [
+       52,
+       59
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "examples/search/index.js",
+      "lines": [
+       73,
+       83
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     }
+    ]
+   },
+   {
+    "commit": "6b7ccfcf120e77f20aa22ff96ccf98a994c7d35b",
+    "later": "3b7e39fe74371ddabc77fed736dd22aa71c14f5c",
+    "links": {
+     "seconds": 0.0216987019998669,
+     "ours": 1,
+     "truth": 1,
+     "both": 1,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "test/utils.js",
+      "lines": [
+       39,
+       46
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     }
+    ]
+   },
+   {
+    "commit": "c9ecf7b658388ccaa2b8470aabad92aabde458a2",
+    "later": "98bd4cd96b250d25e1672c36f49cfc743bc801e7",
+    "links": {
+     "seconds": 0.023030645999824628,
+     "ours": 4,
+     "truth": 4,
+     "both": 4,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "lib/application.js",
+      "lines": [
+       526,
+       526
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "test/app.render.js",
+      "lines": [
+       332,
+       349
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     }
+    ]
+   },
+   {
+    "commit": "a479419b16f5b97eb20f5dbae5848708ff30ce2d",
+    "later": "9a34acf03cb818ff3f8bc40e44176e277a25cbb9",
+    "links": {
+     "seconds": 0.022583573999781947,
+     "ours": 2,
+     "truth": 2,
+     "both": 2,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "lib/response.js",
+      "lines": [
+       136,
+       141
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "5a4568abfe05f71d5559e1db9321627af501ebe3",
+    "later": "3ce6d0eb86e9d93529ff3191c6bb5db8ce6e72c8",
+    "links": {
+     "seconds": 0.016718189000130224,
+     "ours": 0,
+     "truth": 0,
+     "both": 0,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": []
+   },
+   {
+    "commit": "912893c07cac79cc0b761f3a0c1061b8e8cde87e",
+    "later": "53d4a0d606c0388f764f192b306ce0e90200e7e8",
+    "links": {
+     "seconds": 0.016681632999734575,
+     "ours": 1,
+     "truth": 1,
+     "both": 1,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "test/utils.js",
+      "lines": [
+       84,
+       108
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "ae265a90c7f6534231b621a846be6c60c54658f5",
+    "later": "bed501c695a61886399ee622875f3be933c716d8",
+    "links": {
+     "seconds": 0.022534839999934775,
+     "ours": 1,
+     "truth": 1,
+     "both": 1,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "lib/request.js",
+      "lines": [
+       87,
+       87
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "lib/request.js",
+      "lines": [
+       92,
+       92
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "lib/request.js",
+      "lines": [
+       107,
+       107
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "lib/request.js",
+      "lines": [
+       115,
+       115
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     }
+    ]
+   },
+   {
+    "commit": "9a3f7ff4120d7920a2d13809ff5ae78648c8a3d6",
+    "later": "4e65ec983d332edc0dfc0e8b5efb7fa4fbb432d8",
+    "links": {
+     "seconds": 0.02048732299999756,
+     "ours": 3,
+     "truth": 3,
+     "both": 3,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "lib/response.js",
+      "lines": [
+       853,
+       854
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "test/res.redirect.js",
+      "lines": [
+       94,
+       94
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "test/res.redirect.js",
+      "lines": [
+       110,
+       110
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "test/res.redirect.js",
+      "lines": [
+       128,
+       128
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "test/res.redirect.js",
+      "lines": [
+       143,
+       143
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     }
+    ]
+   },
+   {
+    "commit": "6cd404eb28ff861180f435b3015f8d0c8c0b44d4",
+    "later": "8ba0c07fdcb3d7931934942afd4ce6a73806af31",
+    "links": {
+     "seconds": 0.02297927300014635,
+     "ours": 1,
+     "truth": 1,
+     "both": 1,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "lib/request.js",
+      "lines": [
+       150,
+       151
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "lib/request.js",
+      "lines": [
+       153,
+       171
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "lib/request.js",
+      "lines": [
+       175,
+       177
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "test/req.acceptsCharsets.js",
+      "lines": [
+       48,
+       60
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     }
+    ]
+   },
+   {
+    "commit": "697547cde621d8b0a47b4fff6e98b29337f8c980",
+    "later": "59e205a57a04fced6bb7b8ec0b5dec29461a9996",
+    "links": {
+     "seconds": 0.02162140200016438,
+     "ours": 7,
+     "truth": 7,
+     "both": 7,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "lib/utils.js",
+      "lines": [
+       269,
+       269
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "test/req.query.js",
+      "lines": [
+       94,
+       94
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "test/req.query.js",
+      "lines": [
+       102,
+       102
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     }
+    ]
+   },
+   {
+    "commit": "2f64f68c37c64ae333e41ff38032d21860f22255",
+    "later": "9d8223d92ee81137a50a28eb6ad55a096791091d",
+    "links": {
+     "seconds": 0.019921399999930145,
+     "ours": 7,
+     "truth": 7,
+     "both": 7,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "lib/utils.js",
+      "lines": [
+       269,
+       269
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     },
+     {
+      "path": "test/req.query.js",
+      "lines": [
+       6,
+       6
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     },
+     {
+      "path": "test/req.query.js",
+      "lines": [
+       42,
+       57
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     },
+     {
+      "path": "test/req.query.js",
+      "lines": [
+       68,
+       83
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     },
+     {
+      "path": "test/req.query.js",
+      "lines": [
+       96,
+       107
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     },
+     {
+      "path": "test/req.query.js",
+      "lines": [
+       118,
+       133
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     },
+     {
+      "path": "test/req.query.js",
+      "lines": [
+       144,
+       159
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     },
+     {
+      "path": "test/req.query.js",
+      "lines": [
+       171,
+       171
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     },
+     {
+      "path": "test/req.query.js",
+      "lines": [
+       179,
+       189
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "54af593b739ea44674e4a445efa15b8024f093da",
+    "later": "f5c159b112e8ac6e3b2b022eff03ad727d4ff98a",
+    "links": {
+     "seconds": 0.017586529000254814,
+     "ours": 3,
+     "truth": 3,
+     "both": 3,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "lib/application.js",
+      "lines": [
+       600,
+       600
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     }
+    ]
+   }
+  ]
+ },
+ "httpx": {
+  "head": "b5addb64f0161ff6bfe94c124ef76f6a1fba5254",
+  "language": "python",
+  "cases": [
+   {
+    "commit": "9fd6f0ca6616d0310a3ee0b0c6ef509a97995797",
+    "later": "b5addb64f0161ff6bfe94c124ef76f6a1fba5254",
+    "links": {
+     "seconds": 0.019165159999829484,
+     "ours": 14,
+     "truth": 14,
+     "both": 14,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "httpx/_content.py",
+      "lines": [
+       177,
+       179
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "tests/client/test_auth.py",
+      "lines": [
+       746,
+       746
+      ],
+      "verdict": "ambiguous",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "tests/client/test_auth.py",
+      "lines": [
+       762,
+       762
+      ],
+      "verdict": "ambiguous",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "tests/models/test_requests.py",
+      "lines": [
+       65,
+       65
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "tests/models/test_requests.py",
+      "lines": [
+       74,
+       74
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "tests/models/test_requests.py",
+      "lines": [
+       186,
+       186
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "tests/models/test_requests.py",
+      "lines": [
+       191,
+       191
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "tests/models/test_responses.py",
+      "lines": [
+       84,
+       84
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "tests/models/test_responses.py",
+      "lines": [
+       86,
+       86
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "tests/models/test_whatwg.py",
+      "lines": [
+       13,
+       13
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "tests/test_content.py",
+      "lines": [
+       7,
+       7
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     },
+     {
+      "path": "tests/test_content.py",
+      "lines": [
+       177,
+       177
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "tests/test_content.py",
+      "lines": [
+       180,
+       181
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "tests/test_content.py",
+      "lines": [
+       488,
+       523
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     },
+     {
+      "path": "tests/test_main.py",
+      "lines": [
+       117,
+       117
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     }
+    ]
+   },
+   {
+    "commit": "3f76571d3429497c4ee4ecf5d8bc034b6f765957",
+    "later": "ca097c96f97d8d2a5da09b8ca736c7e78a2467f6",
+    "links": {
+     "seconds": 0.023185560000001715,
+     "ours": 21,
+     "truth": 21,
+     "both": 21,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "httpx/_models.py",
+      "lines": [
+       331,
+       331
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "49d74a2e7f773f88a84dd4af900d7a8543636ae2",
+    "later": "3fee27838e9fd0cb528861e41f3ff98164081a4b",
+    "links": {
+     "seconds": 0.020944420999967406,
+     "ours": 11,
+     "truth": 11,
+     "both": 11,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "httpx/_utils.py",
+      "lines": [
+       53,
+       54
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     },
+     {
+      "path": "tests/client/test_headers.py",
+      "lines": [
+       180,
+       187
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     }
+    ]
+   },
+   {
+    "commit": "609df7ecc0f7cb10a1c998aa9c269bba77337c5f",
+    "later": "89102021fcb44f6c3fab6304e5f951692723c908",
+    "links": {
+     "seconds": 0.028333744000065053,
+     "ours": 18,
+     "truth": 18,
+     "both": 18,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "httpx/__version__.py",
+      "lines": [
+       3,
+       3
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     },
+     {
+      "path": "httpx/_types.py",
+      "lines": [
+       46,
+       47
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "1bf1ba51242e6433f6a4cfa45a9338eb85bd7559",
+    "later": "336204f0121a9aefdebac5cacd81f912bafe8057",
+    "links": {
+     "seconds": 0.01923744399982752,
+     "ours": 2,
+     "truth": 2,
+     "both": 2,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "httpx/__version__.py",
+      "lines": [
+       3,
+       3
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "7c0cda153d301bde9a011e1dd7157d7e2b20889d",
+    "later": "6c7af967734bafd011164f2a1653abc87905a62b",
+    "links": {
+     "seconds": 0.020350783000139927,
+     "ours": 4,
+     "truth": 4,
+     "both": 4,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "httpx/_urlparse.py",
+      "lines": [
+       163,
+       168
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "httpx/_urlparse.py",
+      "lines": [
+       213,
+       219
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "httpx/_urlparse.py",
+      "lines": [
+       221,
+       221
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "tests/models/test_url.py",
+      "lines": [
+       370,
+       372
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "tests/models/test_url.py",
+      "lines": [
+       378,
+       380
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "359f77d4f6ea722d02c3731e9581456c6386e188",
+    "later": "ce7a6e91fbcaae8b8e5d8df5865a95a9b75acb64",
+    "links": {
+     "seconds": 0.028636785999879066,
+     "ours": 48,
+     "truth": 48,
+     "both": 48,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "httpx/_api.py",
+      "lines": [
+       23,
+       23
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "httpx/_api.py",
+      "lines": [
+       40,
+       40
+      ],
+      "verdict": "ambiguous",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "httpx/_api.py",
+      "lines": [
+       135,
+       135
+      ],
+      "verdict": "ambiguous",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "httpx/_api.py",
+      "lines": [
+       188,
+       188
+      ],
+      "verdict": "ambiguous",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "httpx/_api.py",
+      "lines": [
+       228,
+       228
+      ],
+      "verdict": "ambiguous",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "httpx/_api.py",
+      "lines": [
+       268,
+       268
+      ],
+      "verdict": "ambiguous",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "httpx/_api.py",
+      "lines": [
+       308,
+       308
+      ],
+      "verdict": "ambiguous",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "httpx/_api.py",
+      "lines": [
+       353,
+       353
+      ],
+      "verdict": "ambiguous",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "httpx/_api.py",
+      "lines": [
+       398,
+       398
+      ],
+      "verdict": "ambiguous",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "httpx/_api.py",
+      "lines": [
+       443,
+       443
+      ],
+      "verdict": "ambiguous",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "httpx/_client.py",
+      "lines": [
+       174,
+       174
+      ],
+      "verdict": "ambiguous",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "httpx/_client.py",
+      "lines": [
+       275,
+       275
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "httpx/_client.py",
+      "lines": [
+       323,
+       323
+      ],
+      "verdict": "ambiguous",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "httpx/_client.py",
+      "lines": [
+       371,
+       371
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "httpx/_client.py",
+      "lines": [
+       647,
+       647
+      ],
+      "verdict": "ambiguous",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "httpx/_client.py",
+      "lines": [
+       786,
+       786
+      ],
+      "verdict": "ambiguous",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "httpx/_client.py",
+      "lines": [
+       843,
+       843
+      ],
+      "verdict": "ambiguous",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "httpx/_client.py",
+      "lines": [
+       1051,
+       1051
+      ],
+      "verdict": "ambiguous",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "httpx/_client.py",
+      "lines": [
+       1080,
+       1080
+      ],
+      "verdict": "ambiguous",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "httpx/_client.py",
+      "lines": [
+       1109,
+       1109
+      ],
+      "verdict": "ambiguous",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "httpx/_client.py",
+      "lines": [
+       1138,
+       1138
+      ],
+      "verdict": "ambiguous",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "httpx/_client.py",
+      "lines": [
+       1175,
+       1175
+      ],
+      "verdict": "ambiguous",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "httpx/_client.py",
+      "lines": [
+       1212,
+       1212
+      ],
+      "verdict": "ambiguous",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "httpx/_client.py",
+      "lines": [
+       1249,
+       1249
+      ],
+      "verdict": "ambiguous",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "httpx/_client.py",
+      "lines": [
+       1394,
+       1394
+      ],
+      "verdict": "ambiguous",
+      "truth": "unchanged",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "db9072f998b53ff66d50778bf5edee8e2cc8ede1",
+    "later": "e70d0b08c929e5140e38aa92a419de0c6d494148",
+    "links": {
+     "seconds": 0.023865586000283656,
+     "ours": 4,
+     "truth": 4,
+     "both": 4,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "httpx/_urlparse.py",
+      "lines": [
+       256,
+       256
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "httpx/_urlparse.py",
+      "lines": [
+       262,
+       262
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     },
+     {
+      "path": "httpx/_urlparse.py",
+      "lines": [
+       265,
+       265
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     },
+     {
+      "path": "httpx/_urlparse.py",
+      "lines": [
+       268,
+       270
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     },
+     {
+      "path": "httpx/_urlparse.py",
+      "lines": [
+       274,
+       276
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     },
+     {
+      "path": "httpx/_urlparse.py",
+      "lines": [
+       329,
+       330
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "httpx/_urlparse.py",
+      "lines": [
+       378,
+       379
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "httpx/_urlparse.py",
+      "lines": [
+       383,
+       384
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "httpx/_urlparse.py",
+      "lines": [
+       387,
+       388
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "tests/models/test_url.py",
+      "lines": [
+       233,
+       234
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "tests/models/test_url.py",
+      "lines": [
+       418,
+       418
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "tests/models/test_url.py",
+      "lines": [
+       422,
+       422
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "tests/models/test_whatwg.py",
+      "lines": [
+       1,
+       52
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "92e9dfb3997ab07353bbe98f9b5a6e69b7701c70",
+    "later": "b395e6626b45dc2122c04c6e080fc7fb908cc9af",
+    "links": {
+     "seconds": 0.020235406000210787,
+     "ours": 5,
+     "truth": 5,
+     "both": 5,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "httpx/_transports/asgi.py",
+      "lines": [
+       54,
+       54
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "37593c1952f4972040f6163da67e3777fd3d2e94",
+    "later": "c7c13f18a5af4c64c649881b2fe8dbd72a519c32",
+    "links": {
+     "seconds": 0.0299773759998061,
+     "ours": 2,
+     "truth": 2,
+     "both": 2,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "httpx/_urlparse.py",
+      "lines": [
+       395,
+       398
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "httpx/_urlparse.py",
+      "lines": [
+       400,
+       405
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "88a81c5d31a4a8b4bd0a860dedd3bb12dc09ff86",
+    "later": "26d48e0634e6ee9cdc0533996db289ce4b430177",
+    "links": {
+     "seconds": 0.019978603000254225,
+     "ours": 8,
+     "truth": 8,
+     "both": 8,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "httpx/_transports/default.py",
+      "lines": [
+       306,
+       306
+      ],
+      "verdict": "ambiguous",
+      "truth": "unchanged",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "a7092af2fda78d92daaad7627e4cf0cf5e94b019",
+    "later": "8ecb86f0d74ffc52d4663214fae9526bee89358d",
+    "links": {
+     "seconds": 0.019200323999939428,
+     "ours": 3,
+     "truth": 3,
+     "both": 3,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "httpx/_urlparse.py",
+      "lines": [
+       409,
+       410
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "httpx/_urlparse.py",
+      "lines": [
+       417,
+       420
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "httpx/_urlparse.py",
+      "lines": [
+       424,
+       424
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "tests/models/test_url.py",
+      "lines": [
+       232,
+       236
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     },
+     {
+      "path": "tests/models/test_url.py",
+      "lines": [
+       286,
+       288
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "tests/models/test_url.py",
+      "lines": [
+       291,
+       292
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     },
+     {
+      "path": "tests/models/test_url.py",
+      "lines": [
+       298,
+       306
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "tests/models/test_url.py",
+      "lines": [
+       308,
+       308
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "tests/models/test_url.py",
+      "lines": [
+       312,
+       314
+      ],
+      "verdict": "ambiguous",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "tests/models/test_url.py",
+      "lines": [
+       319,
+       343
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "7354ed70ceb1a0f072af82e2cb784ef6b2512ed3",
+    "later": "a33c87852b8a0dddc65e5f739af1e0a6fca4b91f",
+    "links": {
+     "seconds": 0.01907682199998817,
+     "ours": 2,
+     "truth": 2,
+     "both": 2,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "tests/conftest.py",
+      "lines": [
+       239,
+       239
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "392dbe45f086d0877bd288c5d68abf860653b680",
+    "later": "189fc4bcbe5f314128775dec66a616ac9a31ad48",
+    "links": {
+     "seconds": 0.022481633000097645,
+     "ours": 31,
+     "truth": 31,
+     "both": 31,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "httpx/_compat.py",
+      "lines": [
+       6,
+       6
+      ],
+      "verdict": "missing",
+      "truth": "changed",
+      "plain_same": false
+     },
+     {
+      "path": "httpx/_compat.py",
+      "lines": [
+       9,
+       10
+      ],
+      "verdict": "missing",
+      "truth": "changed",
+      "plain_same": false
+     },
+     {
+      "path": "httpx/_compat.py",
+      "lines": [
+       23,
+       40
+      ],
+      "verdict": "missing",
+      "truth": "changed",
+      "plain_same": false
+     },
+     {
+      "path": "httpx/_decoders.py",
+      "lines": [
+       14,
+       14
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     },
+     {
+      "path": "httpx/_decoders.py",
+      "lines": [
+       143,
+       180
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     },
+     {
+      "path": "httpx/_decoders.py",
+      "lines": [
+       364,
+       364
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "httpx/_decoders.py",
+      "lines": [
+       370,
+       371
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     },
+     {
+      "path": "httpx/_models.py",
+      "lines": [
+       821,
+       821
+      ],
+      "verdict": "ambiguous",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "httpx/_models.py",
+      "lines": [
+       921,
+       921
+      ],
+      "verdict": "ambiguous",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "tests/client/test_client.py",
+      "lines": [
+       360,
+       360
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "tests/client/test_event_hooks.py",
+      "lines": [
+       39,
+       39
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "tests/client/test_event_hooks.py",
+      "lines": [
+       90,
+       90
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "tests/client/test_event_hooks.py",
+      "lines": [
+       147,
+       147
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "tests/client/test_event_hooks.py",
+      "lines": [
+       162,
+       162
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "tests/client/test_event_hooks.py",
+      "lines": [
+       204,
+       204
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "tests/client/test_event_hooks.py",
+      "lines": [
+       219,
+       219
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "tests/client/test_headers.py",
+      "lines": [
+       37,
+       37
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "tests/client/test_headers.py",
+      "lines": [
+       59,
+       59
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "tests/client/test_headers.py",
+      "lines": [
+       81,
+       81
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "tests/client/test_headers.py",
+      "lines": [
+       103,
+       103
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "tests/client/test_headers.py",
+      "lines": [
+       114,
+       114
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "tests/client/test_headers.py",
+      "lines": [
+       167,
+       167
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "tests/client/test_headers.py",
+      "lines": [
+       195,
+       195
+      ],
+      "verdict": "ambiguous",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "tests/client/test_headers.py",
+      "lines": [
+       218,
+       218
+      ],
+      "verdict": "ambiguous",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "tests/test_asgi.py",
+      "lines": [
+       160,
+       160
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     }
+    ]
+   },
+   {
+    "commit": "0006ed0547f8f8a3cbe2edf758e996c3c73b5e7d",
+    "later": "b47d94c90445921dc74f42c8390a474892c3f097",
+    "links": {
+     "seconds": 0.02054947299984633,
+     "ours": 26,
+     "truth": 26,
+     "both": 26,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "httpx/_compat.py",
+      "lines": [
+       5,
+       5
+      ],
+      "verdict": "missing",
+      "truth": "changed",
+      "plain_same": false
+     },
+     {
+      "path": "httpx/_decoders.py",
+      "lines": [
+       6,
+       6
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "httpx/_exceptions.py",
+      "lines": [
+       33,
+       33
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "httpx/_transports/default.py",
+      "lines": [
+       26,
+       26
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "httpx/_urlparse.py",
+      "lines": [
+       18,
+       18
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "tests/client/test_auth.py",
+      "lines": [
+       6,
+       6
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "tests/test_auth.py",
+      "lines": [
+       6,
+       6
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "tests/test_multipart.py",
+      "lines": [
+       465,
+       466
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     }
+    ]
+   }
+  ]
+ },
+ "ky": {
+  "head": "3541888878c4d303a8bc2ad61815f4e048f55a5d",
+  "language": "js",
+  "cases": [
+   {
+    "commit": "e58817d490cba99c97820a39f239272ffdb92881",
+    "later": "3541888878c4d303a8bc2ad61815f4e048f55a5d",
+    "links": {
+     "seconds": 0.02149635900013891,
+     "ours": 21,
+     "truth": 21,
+     "both": 21,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "source/types/options.ts",
+      "lines": [
+       336,
+       336
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "source/utils/timeout.ts",
+      "lines": [
+       2,
+       2
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "source/utils/timeout.ts",
+      "lines": [
+       6,
+       6
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "test-d/fetch-request.ts",
+      "lines": [
+       1,
+       13
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "test/fetch.ts",
+      "lines": [
+       8,
+       30
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     }
+    ]
+   },
+   {
+    "commit": "52b8f93e076e1614a3f62162052a8723b10ca5ac",
+    "later": "242c32728a4be7eacfa08bca1ae0b209444f83d1",
+    "links": {
+     "seconds": 0.020298942999943392,
+     "ours": 28,
+     "truth": 28,
+     "both": 28,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "source/errors/ForceRetryError.ts",
+      "lines": [
+       11,
+       11
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "source/errors/HTTPError.ts",
+      "lines": [
+       16,
+       16
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "source/errors/NetworkError.ts",
+      "lines": [
+       12,
+       12
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "source/errors/SchemaValidationError.ts",
+      "lines": [
+       26,
+       26
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "source/errors/TimeoutError.ts",
+      "lines": [
+       8,
+       8
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "test-d/error-names.ts",
+      "lines": [
+       1,
+       34
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "test/type-guards.ts",
+      "lines": [
+       3,
+       7
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "test/type-guards.ts",
+      "lines": [
+       16,
+       43
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     }
+    ]
+   },
+   {
+    "commit": "f4886ca8f58c1f9f950124d9edef6bb0f60bb6ef",
+    "later": "d9ddb03b444cbb6c10601003ede9269f3885a665",
+    "links": {
+     "seconds": 0.0220416209999712,
+     "ours": 13,
+     "truth": 13,
+     "both": 13,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "source/types/request.ts",
+      "lines": [
+       2,
+       2
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "source/types/response.ts",
+      "lines": [
+       2,
+       2
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "test-d/request-clone.ts",
+      "lines": [
+       1,
+       19
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "test-d/response-clone.ts",
+      "lines": [
+       1,
+       12
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "test/hooks.ts",
+      "lines": [
+       67,
+       90
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "test/main.ts",
+      "lines": [
+       31,
+       44
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     }
+    ]
+   },
+   {
+    "commit": "481f6f731b0c311bc2f677604aca3595558b22d1",
+    "later": "a5ed57b1898d5eba75f1b0ffc8752518a75e0f07",
+    "links": {
+     "seconds": 0.01944165399982012,
+     "ours": 7,
+     "truth": 7,
+     "both": 7,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "source/types/ResponsePromise.ts",
+      "lines": [
+       19,
+       19
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "test-d/response-promise.ts",
+      "lines": [
+       1,
+       9
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "test/bytes.ts",
+      "lines": [
+       25,
+       25
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "test/bytes.ts",
+      "lines": [
+       27,
+       28
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     }
+    ]
+   },
+   {
+    "commit": "96a25cce552a0128653ca8833e95291ae5082509",
+    "later": "7f0137dc42bbebc8652649a8139065c0dd4dff0b",
+    "links": {
+     "seconds": 0.020694432000254892,
+     "ours": 25,
+     "truth": 25,
+     "both": 25,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "source/core/Ky.ts",
+      "lines": [
+       249,
+       249
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "test/http-error.ts",
+      "lines": [
+       17,
+       55
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     }
+    ]
+   },
+   {
+    "commit": "e4269f070384e60e1c3fd3be4de9e199c07814c9",
+    "later": "13c8da559c940c4abd9c741a56ea4603c25a0383",
+    "links": {
+     "seconds": 0.021659017999809294,
+     "ours": 30,
+     "truth": 30,
+     "both": 30,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "source/core/Ky.ts",
+      "lines": [
+       26,
+       26
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "source/core/Ky.ts",
+      "lines": [
+       572,
+       572
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "source/utils/normalize.ts",
+      "lines": [
+       8,
+       15
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "source/utils/normalize.ts",
+      "lines": [
+       87,
+       87
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     },
+     {
+      "path": "test/retry.ts",
+      "lines": [
+       1675,
+       1704
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "82fa84c7d114f7987ed019be61417288ccc0876e",
+    "later": "55599c89809c83bdae7f56b56ac8e2a5bd57b8d3",
+    "links": {
+     "seconds": 0.027896951000002446,
+     "ours": 33,
+     "truth": 33,
+     "both": 33,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "source/core/Ky.ts",
+      "lines": [
+       249,
+       249
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "source/core/Ky.ts",
+      "lines": [
+       785,
+       793
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     },
+     {
+      "path": "source/core/Ky.ts",
+      "lines": [
+       796,
+       796
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "source/core/Ky.ts",
+      "lines": [
+       799,
+       799
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "source/core/Ky.ts",
+      "lines": [
+       1212,
+       1217
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "source/core/Ky.ts",
+      "lines": [
+       1220,
+       1225
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "test/http-error.ts",
+      "lines": [
+       3,
+       3
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "test/http-error.ts",
+      "lines": [
+       226,
+       277
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "test/main.ts",
+      "lines": [
+       1084,
+       1165
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "test/retry.ts",
+      "lines": [
+       18,
+       117
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "d636438b2dde678f153af2c21f37116f4d064271",
+    "later": "3ded2aad45a1ef06eef5a91e3d853dd056376bf6",
+    "links": {
+     "seconds": 0.021365177000006952,
+     "ours": 8,
+     "truth": 8,
+     "both": 8,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "source/utils/type-guards.ts",
+      "lines": [
+       9,
+       9
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "test/type-guards.ts",
+      "lines": [
+       1,
+       53
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "87a96db81480f1cb71e2cd51bce8c454d32b29ee",
+    "later": "692c43575422c7251baea01ef4179100e0215e1b",
+    "links": {
+     "seconds": 0.020694746000117448,
+     "ours": 35,
+     "truth": 35,
+     "both": 35,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "source/core/Ky.ts",
+      "lines": [
+       1124,
+       1124
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "source/errors/ForceRetryError.ts",
+      "lines": [
+       19,
+       21
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "test/hooks.ts",
+      "lines": [
+       4150,
+       4183
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "test/retry.ts",
+      "lines": [
+       12,
+       12
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "test/retry.ts",
+      "lines": [
+       3406,
+       3442
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "06ebf18e1927b3772726037bda5a78d4b7eb6dba",
+    "later": "58233f13203747698c99cc94a8b1b20a6c9925bf",
+    "links": {
+     "seconds": 0.020951079000042228,
+     "ours": 33,
+     "truth": 33,
+     "both": 33,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "source/core/constants.ts",
+      "lines": [
+       21,
+       23
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "source/types/options.ts",
+      "lines": [
+       284,
+       284
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     },
+     {
+      "path": "source/utils/body.ts",
+      "lines": [
+       117,
+       117
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     },
+     {
+      "path": "test/request-stream-support.ts",
+      "lines": [
+       1,
+       42
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "test/stream.ts",
+      "lines": [
+       60,
+       83
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "f87efe6f5d8d6067756a80c5120e7782f4ed847e",
+    "later": "33462fcbf8f9001fc3d7a08576992098e571c5ff",
+    "links": {
+     "seconds": 0.02573029499990298,
+     "ours": 31,
+     "truth": 31,
+     "both": 31,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "source/core/Ky.ts",
+      "lines": [
+       394,
+       395
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     },
+     {
+      "path": "source/utils/body.ts",
+      "lines": [
+       128,
+       129
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "test/fetch.ts",
+      "lines": [
+       92,
+       122
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "test/stream.ts",
+      "lines": [
+       30,
+       59
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "8cf26e0e78d7a734f5e2846bdd65b66a936c13b3",
+    "later": "4cc6698cf35873f288177f4073cbc0bdbbf83374",
+    "links": {
+     "seconds": 0.019081545999597438,
+     "ours": 10,
+     "truth": 10,
+     "both": 10,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "source/utils/merge.ts",
+      "lines": [
+       350,
+       350
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     },
+     {
+      "path": "test/main.ts",
+      "lines": [
+       2325,
+       2347
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "854608078545442344a29a0714a50b978e6d77e9",
+    "later": "deb5a331d07b82dbc7eed308804626ea7f1d6383",
+    "links": {
+     "seconds": 0.020689297999979317,
+     "ours": 25,
+     "truth": 25,
+     "both": 25,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "source/core/Ky.ts",
+      "lines": [
+       878,
+       880
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "test/http-error.ts",
+      "lines": [
+       335,
+       351
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "3e2d81ab7c4d80f0f22741c64bdc3923bcba4427",
+    "later": "6e275943bf7635e49f28d3b96e804ccd2c58f156",
+    "links": {
+     "seconds": 0.024957976999758102,
+     "ours": 4,
+     "truth": 4,
+     "both": 4,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "test/browser.ts",
+      "lines": [
+       404,
+       404
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "test/browser.ts",
+      "lines": [
+       415,
+       416
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "6520f642c2a237ac39cde0ce8ce02b6e1ecf4db9",
+    "later": "d4ce7b12c5864a4af1427c573ce31a3c3d9a809b",
+    "links": {
+     "seconds": 0.02407003899998017,
+     "ours": 30,
+     "truth": 30,
+     "both": 30,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "source/core/Ky.ts",
+      "lines": [
+       1170,
+       1171
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "source/core/Ky.ts",
+      "lines": [
+       1265,
+       1269
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "source/core/Ky.ts",
+      "lines": [
+       1282,
+       1282
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "test/browser.ts",
+      "lines": [
+       425,
+       439
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "test/retry.ts",
+      "lines": [
+       4,
+       4
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "test/retry.ts",
+      "lines": [
+       3882,
+       3904
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "test/retry.ts",
+      "lines": [
+       3908,
+       3908
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "test/retry.ts",
+      "lines": [
+       3911,
+       3918
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     }
+    ]
+   }
+  ]
+ },
+ "rich": {
+  "head": "3a109ccdffe5b2d0e30684a304fbd388e99ce57b",
+  "language": "python",
+  "cases": [
+   {
+    "commit": "aebc1158fcb457f5e1a691591a121613a5417322",
+    "later": "46cebbb032f920eb096efbaf23cdc6fe9dd541f7",
+    "links": {
+     "seconds": 0.054442322999875614,
+     "ours": 24,
+     "truth": 24,
+     "both": 24,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "rich/pretty.py",
+      "lines": [
+       133,
+       145
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "rich/pretty.py",
+      "lines": [
+       201,
+       212
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "rich/pretty.py",
+      "lines": [
+       853,
+       853
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "26152e9cc95eef9c8f363d7bf1dfda426275348d",
+    "later": "6ac483cbea39cab124dfd3483bba70ffafb71050",
+    "links": {
+     "seconds": 0.05864613499988991,
+     "ours": 71,
+     "truth": 71,
+     "both": 71,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "rich/text.py",
+      "lines": [
+       41,
+       41
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "59b1aca63bf9ec69ada93af960d8b2a7bd920477",
+    "later": "a9c4aaba7ead5599d969aa4c8f3c6dae5549cef4",
+    "links": {
+     "seconds": 0.04356516100006047,
+     "ours": 19,
+     "truth": 19,
+     "both": 19,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "rich/_wrap.py",
+      "lines": [
+       1,
+       2
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "rich/_wrap.py",
+      "lines": [
+       4,
+       4
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "rich/_wrap.py",
+      "lines": [
+       12,
+       16
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "rich/_wrap.py",
+      "lines": [
+       26,
+       41
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "rich/_wrap.py",
+      "lines": [
+       43,
+       43
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "rich/_wrap.py",
+      "lines": [
+       46,
+       53
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "rich/_wrap.py",
+      "lines": [
+       55,
+       56
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "rich/_wrap.py",
+      "lines": [
+       58,
+       60
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "rich/_wrap.py",
+      "lines": [
+       64,
+       64
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "rich/_wrap.py",
+      "lines": [
+       68,
+       68
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "rich/_wrap.py",
+      "lines": [
+       71,
+       74
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "rich/_wrap.py",
+      "lines": [
+       76,
+       78
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "rich/_wrap.py",
+      "lines": [
+       86,
+       93
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "rich/cells.py",
+      "lines": [
+       1,
+       2
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "rich/cells.py",
+      "lines": [
+       5,
+       5
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     },
+     {
+      "path": "rich/cells.py",
+      "lines": [
+       124,
+       137
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     },
+     {
+      "path": "rich/cells.py",
+      "lines": [
+       139,
+       153
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     },
+     {
+      "path": "rich/cells.py",
+      "lines": [
+       155,
+       156
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     },
+     {
+      "path": "tests/test_cells.py",
+      "lines": [
+       2,
+       2
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     },
+     {
+      "path": "tests/test_cells.py",
+      "lines": [
+       44,
+       61
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "tests/test_text.py",
+      "lines": [
+       452,
+       465
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "tests/test_text.py",
+      "lines": [
+       514,
+       554
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "tests/test_text.py",
+      "lines": [
+       566,
+       576
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "b32e42bda00c6275d4e18dcbe298268094359549",
+    "later": "42899d8a0a96b121a514516f4be9db44ff7aeaf3",
+    "links": {
+     "seconds": 0.04036692799991215,
+     "ours": 18,
+     "truth": 18,
+     "both": 18,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "rich/box.py",
+      "lines": [
+       191,
+       191
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "rich/box.py",
+      "lines": [
+       193,
+       200
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "rich/box.py",
+      "lines": [
+       205,
+       212
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "rich/box.py",
+      "lines": [
+       217,
+       224
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "rich/box.py",
+      "lines": [
+       229,
+       236
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "rich/box.py",
+      "lines": [
+       240,
+       247
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "rich/box.py",
+      "lines": [
+       251,
+       258
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "rich/box.py",
+      "lines": [
+       263,
+       270
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "rich/box.py",
+      "lines": [
+       274,
+       281
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "rich/box.py",
+      "lines": [
+       286,
+       293
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "rich/box.py",
+      "lines": [
+       297,
+       304
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "rich/box.py",
+      "lines": [
+       309,
+       316
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "rich/box.py",
+      "lines": [
+       321,
+       328
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "rich/box.py",
+      "lines": [
+       332,
+       339
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "rich/box.py",
+      "lines": [
+       343,
+       350
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "rich/box.py",
+      "lines": [
+       354,
+       361
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "rich/box.py",
+      "lines": [
+       365,
+       372
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "rich/box.py",
+      "lines": [
+       376,
+       383
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "rich/box.py",
+      "lines": [
+       387,
+       394
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "rich/box.py",
+      "lines": [
+       398,
+       405
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "rich/box.py",
+      "lines": [
+       408,
+       408
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "50d2a457c8ea273c14a0053b00493473b86dbe21",
+    "later": "1d402e0c59f8765e420a5a4440eb2fca7465d1ae",
+    "links": {
+     "seconds": 0.04211477000035302,
+     "ours": 4,
+     "truth": 4,
+     "both": 4,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "rich/prompt.py",
+      "lines": [
+       310,
+       310
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "7a168a27c5097805b3bafa495f35e3955004ff4a",
+    "later": "c595fa95068dd2c5095d25446b2f0571bc0b3995",
+    "links": {
+     "seconds": 0.05252463399983753,
+     "ours": 24,
+     "truth": 24,
+     "both": 24,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "rich/pretty.py",
+      "lines": [
+       989,
+       989
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "92e7164773ab1a0dd438ba43fee5d3b76b28ba1a",
+    "later": "33092121924c84fb31bb19801bdb9750e9f36131",
+    "links": {
+     "seconds": 0.04431246799958899,
+     "ours": 16,
+     "truth": 16,
+     "both": 16,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "rich/_export_format.py",
+      "lines": [
+       15,
+       15
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "tests/test_console.py",
+      "lines": [
+       532,
+       532
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "tests/test_console.py",
+      "lines": [
+       541,
+       541
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "tests/test_console.py",
+      "lines": [
+       594,
+       594
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "b97abfcaccb7ff137360e922d557acf34c26a708",
+    "later": "ffc639a3738e79ad73d35db09a70c338b35045a6",
+    "links": {
+     "seconds": 0.038035863999994035,
+     "ours": 41,
+     "truth": 41,
+     "both": 41,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "rich/panel.py",
+      "lines": [
+       85,
+       85
+      ],
+      "verdict": "ambiguous",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "rich/panel.py",
+      "lines": [
+       87,
+       87
+      ],
+      "verdict": "ambiguous",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "rich/panel.py",
+      "lines": [
+       101,
+       101
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     },
+     {
+      "path": "rich/panel.py",
+      "lines": [
+       103,
+       103
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "c7d6215cfe5a2a32182040539256a21bc6b7fd3b",
+    "later": "7a4a7a614b4893a8197d06800b241c2c28036ad4",
+    "links": {
+     "seconds": 0.042046185999879526,
+     "ours": 23,
+     "truth": 23,
+     "both": 23,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "rich/align.py",
+      "lines": [
+       30,
+       30
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "01d01ed5ee322f65ef5c333955570552c68a40d8",
+    "later": "dd8901c3e3dbbab84b564bb31b818e897cb56703",
+    "links": {
+     "seconds": 0.049987033999968844,
+     "ours": 22,
+     "truth": 22,
+     "both": 22,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "rich/progress.py",
+      "lines": [
+       1116,
+       1116
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "720800e6930d85ad027b1e9bd0cbb96b5e994ce3",
+    "later": "4d6d631a3d2deddf8405522d4b8c976a6d35726c",
+    "links": {
+     "seconds": 0.037148941999930685,
+     "ours": 71,
+     "truth": 71,
+     "both": 71,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "rich/text.py",
+      "lines": [
+       822,
+       824
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "368e8ad77c95a6bef8f9d332039091d1417296bc",
+    "later": "1080fb7eef04c14c906b730372dd82d3e44c2228",
+    "links": {
+     "seconds": 0.038082657999893854,
+     "ours": 22,
+     "truth": 22,
+     "both": 22,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "rich/progress.py",
+      "lines": [
+       684,
+       684
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "293be90514e1f9ab8719826a27f1324479f5d7c1",
+    "later": "494f83c923ca54ecc943bf5e60c0004e65fbb54e",
+    "links": {
+     "seconds": 0.037126488000012614,
+     "ours": 154,
+     "truth": 154,
+     "both": 154,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": []
+   },
+   {
+    "commit": "1176f81a82ddbc01d33d5f4995c01ed113baa1b5",
+    "later": "7d36119f8378b36129502c3281a7faffef837e02",
+    "links": {
+     "seconds": 0.04030125199960821,
+     "ours": 17,
+     "truth": 17,
+     "both": 17,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "rich/markdown.py",
+      "lines": [
+       3,
+       3
+      ],
+      "verdict": "ok",
+      "truth": "unchanged",
+      "plain_same": true
+     },
+     {
+      "path": "rich/markdown.py",
+      "lines": [
+       10,
+       14
+      ],
+      "verdict": "changed",
+      "truth": "changed",
+      "plain_same": false
+     }
+    ]
+   },
+   {
+    "commit": "6c86f0e2b46c434bd559b9deb84b88a273e19bb0",
+    "later": "59d6ad8c923dc78b6a2e7f8daa7e1b598991b0d5",
+    "links": {
+     "seconds": 0.04249373099992226,
+     "ours": 37,
+     "truth": 37,
+     "both": 37,
+     "missed": [],
+     "extra": []
+    },
+    "staleness": [
+     {
+      "path": "rich/segment.py",
+      "lines": [
+       368,
+       368
+      ],
+      "verdict": "moved",
+      "truth": "unchanged",
+      "plain_same": false
+     }
+    ]
+   }
+  ]
+ }
+}
