@@ -44,11 +44,26 @@ LANGUAGES = {
 JS_EXTENSIONS = [".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".mts", ".cts"]
 
 
-def git(repo, *args):
-    out = subprocess.run(["git", "-C", repo, *args], capture_output=True, text=True)
-    if out.returncode != 0:
-        raise SystemExit(f"git {' '.join(args)} failed: {out.stderr.strip()}")
-    return out.stdout
+EMPTY_TREE = "4b825dc642cb6eb9a060e54bf8d69288fbee4904"  # git's id for "no files yet"
+
+
+def git(repo, *args, check=True):
+    out = subprocess.run(["git", "-c", "core.quotePath=false", "-C", repo, *args],
+                         capture_output=True, text=True, encoding="utf-8", errors="replace")
+    if out.returncode != 0 and check:
+        raise SystemExit(f"bodha: git {args[0]} failed: {out.stderr.strip().splitlines()[0] if out.stderr.strip() else ''}")
+    return out.stdout if out.returncode == 0 else None
+
+
+def repo_root(path):
+    root = git(path, "rev-parse", "--show-toplevel", check=False)
+    if root is None:
+        raise SystemExit("bodha: not inside a git repo; run this from your project's folder")
+    return root.strip()
+
+
+def has_commit(repo, ref):
+    return git(repo, "rev-parse", "--verify", "--quiet", f"{ref}^{{commit}}", check=False) is not None
 
 
 def language(path):
@@ -58,6 +73,15 @@ def language(path):
 # ---------------------------------------------------------------- changes
 
 HUNK = re.compile(r"^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@")
+ESCAPES = {"n": "\n", "t": "\t", '"': '"', "\\": "\\"}
+
+
+def diff_path(raw):
+    """A path from a ---/+++ line: drop git's trailing tab and undo C-style quoting."""
+    raw = raw.rstrip("\t")
+    if raw.startswith('"') and raw.endswith('"'):
+        raw = re.sub(r'\\(["\\nt])', lambda m: ESCAPES[m.group(1)], raw[1:-1])
+    return raw[2:] if raw[:2] in ("a/", "b/") else raw
 
 
 def parse_diff(text):
@@ -69,13 +93,13 @@ def parse_diff(text):
         if line.startswith("diff --git "):
             current, old_path = None, None
         elif line.startswith("--- "):
-            old_path = None if line == "--- /dev/null" else line[6:]
+            old_path = None if line == "--- /dev/null" else diff_path(line[4:])
         elif line.startswith("+++ "):
             if line == "+++ /dev/null":  # deleted file
                 current = old_path
                 files[current] = {"status": "deleted", "old_path": None, "lines": []}
             else:
-                current = line[6:]
+                current = diff_path(line[4:])
                 status = "added" if old_path is None else "modified"
                 renamed = old_path if old_path not in (None, current) else None
                 if renamed:
@@ -90,19 +114,77 @@ def parse_diff(text):
     return files
 
 
-def changed_files(repo, base):
-    args = ["diff", "-U0", "--no-color", "--no-ext-diff", "--find-renames"]
+def diff_target(repo, base):
     if base:
-        args.append(f"{base}...HEAD")
-    else:
-        args.append("HEAD")
-    files = parse_diff(git(repo, *args))
-    if not base:  # untracked files are new work too
-        for path in git(repo, "ls-files", "--others", "--exclude-standard").splitlines():
-            count = count_lines(os.path.join(repo, path))
+        if not has_commit(repo, base):
+            raise SystemExit(f"bodha: --base {base!r} is not a branch, tag or commit in this repo")
+        return f"{base}...HEAD"
+    return "HEAD" if has_commit(repo, "HEAD") else EMPTY_TREE
+
+
+def name_status(repo, target):
+    """Every changed path with its status, including pure renames and binary files."""
+    fields = git(repo, "diff", "--name-status", "-z", "--find-renames", target).split("\0")
+    out, i = {}, 0
+    while i < len(fields) and fields[i]:
+        code = fields[i][0]
+        if code in "RC":
+            out[fields[i + 2]] = ("renamed" if code == "R" else "added", fields[i + 1])
+            i += 3
+        else:
+            out[fields[i + 1]] = ({"A": "added", "D": "deleted"}.get(code, "modified"), None)
+            i += 2
+    return out
+
+
+def binary_paths(repo, target):
+    fields = git(repo, "diff", "--numstat", "-z", "--find-renames", target).split("\0")
+    out, i = set(), 0
+    while i < len(fields) and fields[i]:
+        added, deleted, path = (fields[i].split("\t") + ["", ""])[:3]
+        if path == "":  # rename: the old and new paths follow as separate fields
+            path, i = fields[i + 2], i + 3
+        else:
+            i += 1
+        if added == "-" and deleted == "-":
+            out.add(path)
+    return out
+
+
+def is_binary(path):
+    try:
+        with open(path, "rb") as fh:
+            return b"\0" in fh.read(8192)
+    except OSError:
+        return False
+
+
+def skill_folder(repo):
+    """This skill's folder relative to the repo, or None when it is installed elsewhere."""
+    skill = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    rel = os.path.relpath(skill, repo).replace(os.sep, "/")
+    return None if rel.startswith("..") else rel + "/"
+
+
+def changed_files(repo, base):
+    target = diff_target(repo, base)
+    hunks = parse_diff(git(repo, "diff", "-U0", "--no-color", "--no-ext-diff", "--find-renames", target))
+    binary = binary_paths(repo, target)
+    files = {}
+    for path, (status, old_path) in name_status(repo, target).items():
+        lines = [] if status == "deleted" or path in binary else hunks.get(path, {}).get("lines", [])
+        files[path] = {"status": status, "old_path": old_path, "lines": lines, "binary": path in binary}
+    if not base:  # untracked files are new work too, except a freshly copied-in skill
+        skill = skill_folder(repo)
+        for path in git(repo, "ls-files", "--others", "--exclude-standard", "-z").split("\0"):
+            if not path or (skill and path.startswith(skill)):
+                continue
+            full = os.path.join(repo, path)
+            binary_file = is_binary(full)
+            count = 0 if binary_file else count_lines(full)
             files[path] = {"status": "added", "old_path": None,
-                           "lines": [[1, count]] if count else []}
-    return files
+                           "lines": [[1, count]] if count else [], "binary": binary_file}
+    return {p: f for p, f in files.items() if not is_record(p)}
 
 
 def count_lines(path):
@@ -262,9 +344,9 @@ def mermaid(changed, edges):
 # ---------------------------------------------------------------- facts
 
 def facts(repo, base=None):
-    repo = git(repo, "rev-parse", "--show-toplevel").strip()
+    repo = repo_root(repo)
     files = changed_files(repo, base)
-    tracked = [p for p in git(repo, "ls-files").splitlines() if language(p)]
+    tracked = [p for p in git(repo, "ls-files", "-z").split("\0") if p and language(p)]
     tracked += [p for p, f in files.items() if f["status"] != "deleted" and language(p) and p not in tracked]
     resolver = Resolver(repo, tracked)
 
@@ -293,13 +375,14 @@ def facts(repo, base=None):
             "old_path": f["old_path"],
             "language": language(path),
             "lines": f["lines"],
+            "binary": f.get("binary", False),
             "uses": sorted(uses.get(path, ())),
             "used_by": sorted(used_by.get(path, ())),
         })
     return {
         "repo": repo,
         "base": base,
-        "head": git(repo, "rev-parse", "HEAD").strip(),
+        "head": (git(repo, "rev-parse", "HEAD", check=False) or "").strip() or None,
         "files": out_files,
         "edges": [list(e) for e in sorted(edges)],
         "mermaid": mermaid(live, edges),
@@ -466,7 +549,10 @@ def main(argv=None):
         json.dump(facts(args.repo, args.base), sys.stdout, indent=2)
         sys.stdout.write("\n")
         return 0
-    repo = git(".", "rev-parse", "--show-toplevel").strip()
+    repo = repo_root(".")
+    for record in [args.record] if args.command == "stamp" else args.records:
+        if not os.path.isfile(record):
+            raise SystemExit(f"bodha: record not found: {record}")
     if args.command == "stamp":
         problems = stamp(repo, args.record)
     else:
