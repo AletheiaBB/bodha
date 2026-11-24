@@ -1,0 +1,622 @@
+{
+ "seed": 7,
+ "drawn": "2026-11-24",
+ "repos": [
+  {
+   "repo": "dandygithub/kodi",
+   "group": "broad",
+   "language": "Python",
+   "stars": 100,
+   "band": "10..100"
+  },
+  {
+   "repo": "amap-cvlab/AstraNav-World",
+   "group": "broad",
+   "language": "Python",
+   "stars": 100,
+   "band": "10..100"
+  },
+  {
+   "repo": "pyt-team/TopoEmbedX",
+   "group": "broad",
+   "language": "Python",
+   "stars": 100,
+   "band": "10..100"
+  },
+  {
+   "repo": "WittmannF/sort-google-scholar",
+   "group": "broad",
+   "language": "Python",
+   "stars": 999,
+   "band": "100..1000"
+  },
+  {
+   "repo": "tigerless-labs/seo-ops",
+   "group": "broad",
+   "language": "Python",
+   "stars": 992,
+   "band": "100..1000"
+  },
+  {
+   "repo": "kennbroorg/iKy",
+   "group": "broad",
+   "language": "Python",
+   "stars": 994,
+   "band": "100..1000"
+  },
+  {
+   "repo": "tobymao/sqlglot",
+   "group": "broad",
+   "language": "Python",
+   "stars": 9813,
+   "band": "1000..10000"
+  },
+  {
+   "repo": "Future-House/paper-qa",
+   "group": "broad",
+   "language": "Python",
+   "stars": 9654,
+   "band": "1000..10000"
+  },
+  {
+   "repo": "huggingface/accelerate",
+   "group": "broad",
+   "language": "Python",
+   "stars": 9955,
+   "band": "1000..10000"
+  },
+  {
+   "repo": "jax-ml/jax",
+   "group": "broad",
+   "language": "Python",
+   "stars": 36683,
+   "band": ">10000"
+  },
+  {
+   "repo": "agentscope-ai/QwenPaw",
+   "group": "broad",
+   "language": "Python",
+   "stars": 38178,
+   "band": ">10000"
+  },
+  {
+   "repo": "blakeblackshear/frigate",
+   "group": "broad",
+   "language": "Python",
+   "stars": 37909,
+   "band": ">10000"
+  },
+  {
+   "repo": "itouakirai/am-hook",
+   "group": "broad",
+   "language": "JavaScript",
+   "stars": 99,
+   "band": "10..100"
+  },
+  {
+   "repo": "csms-apply/csgrad",
+   "group": "broad",
+   "language": "JavaScript",
+   "stars": 99,
+   "band": "10..100"
+  },
+  {
+   "repo": "regseb/playwright-ghost",
+   "group": "broad",
+   "language": "JavaScript",
+   "stars": 99,
+   "band": "10..100"
+  },
+  {
+   "repo": "alexjoverm/v-lazy-image",
+   "group": "broad",
+   "language": "JavaScript",
+   "stars": 987,
+   "band": "100..1000"
+  },
+  {
+   "repo": "flybrainlabs/node",
+   "group": "broad",
+   "language": "JavaScript",
+   "stars": 990,
+   "band": "100..1000"
+  },
+  {
+   "repo": "observablehq/stdlib",
+   "group": "broad",
+   "language": "JavaScript",
+   "stars": 1000,
+   "band": "100..1000"
+  },
+  {
+   "repo": "ai/size-limit",
+   "group": "broad",
+   "language": "JavaScript",
+   "stars": 7051,
+   "band": "1000..10000"
+  },
+  {
+   "repo": "openstyles/stylus",
+   "group": "broad",
+   "language": "JavaScript",
+   "stars": 7029,
+   "band": "1000..10000"
+  },
+  {
+   "repo": "shentao/vue-multiselect",
+   "group": "broad",
+   "language": "JavaScript",
+   "stars": 6768,
+   "band": "1000..10000"
+  },
+  {
+   "repo": "websockets/ws",
+   "group": "broad",
+   "language": "JavaScript",
+   "stars": 22837,
+   "band": ">10000"
+  },
+  {
+   "repo": "lemomo-ai/lemo-opuscar",
+   "group": "broad",
+   "language": "JavaScript",
+   "stars": 20657,
+   "band": ">10000"
+  },
+  {
+   "repo": "parse-community/parse-server",
+   "group": "broad",
+   "language": "JavaScript",
+   "stars": 21400,
+   "band": ">10000"
+  },
+  {
+   "repo": "spences10/mcpick",
+   "group": "broad",
+   "language": "TypeScript",
+   "stars": 100,
+   "band": "10..100"
+  },
+  {
+   "repo": "reyesoft/ngx-jsonapi",
+   "group": "broad",
+   "language": "TypeScript",
+   "stars": 100,
+   "band": "10..100"
+  },
+  {
+   "repo": "Memorial-coder/taoyuan-duli",
+   "group": "broad",
+   "language": "TypeScript",
+   "stars": 100,
+   "band": "10..100"
+  },
+  {
+   "repo": "cpvalente/ontime",
+   "group": "broad",
+   "language": "TypeScript",
+   "stars": 981,
+   "band": "100..1000"
+  },
+  {
+   "repo": "damien-schneider/cuicui",
+   "group": "broad",
+   "language": "TypeScript",
+   "stars": 980,
+   "band": "100..1000"
+  },
+  {
+   "repo": "saya-ch/dsh-mobile",
+   "group": "broad",
+   "language": "TypeScript",
+   "stars": 984,
+   "band": "100..1000"
+  },
+  {
+   "repo": "software-mansion/react-native-svg",
+   "group": "broad",
+   "language": "TypeScript",
+   "stars": 8013,
+   "band": "1000..10000"
+  },
+  {
+   "repo": "octokit/octokit.js",
+   "group": "broad",
+   "language": "TypeScript",
+   "stars": 7881,
+   "band": "1000..10000"
+  },
+  {
+   "repo": "Rich-Harris/degit",
+   "group": "broad",
+   "language": "TypeScript",
+   "stars": 7975,
+   "band": "1000..10000"
+  },
+  {
+   "repo": "bvaughn/react-virtualized",
+   "group": "broad",
+   "language": "TypeScript",
+   "stars": 27072,
+   "band": ">10000"
+  },
+  {
+   "repo": "Molunerfinn/PicGo",
+   "group": "broad",
+   "language": "TypeScript",
+   "stars": 27520,
+   "band": ">10000"
+  },
+  {
+   "repo": "yamadashy/repomix",
+   "group": "broad",
+   "language": "TypeScript",
+   "stars": 29420,
+   "band": ">10000"
+  },
+  {
+   "repo": "knative-extensions/eventing-rabbitmq",
+   "group": "broad",
+   "language": "Go",
+   "stars": 100,
+   "band": "10..100"
+  },
+  {
+   "repo": "linzhengen/ddd-gin-admin",
+   "group": "broad",
+   "language": "Go",
+   "stars": 100,
+   "band": "10..100"
+  },
+  {
+   "repo": "gmuxapp/gmux",
+   "group": "broad",
+   "language": "Go",
+   "stars": 100,
+   "band": "10..100"
+  },
+  {
+   "repo": "line/line-bot-sdk-go",
+   "group": "broad",
+   "language": "Go",
+   "stars": 958,
+   "band": "100..1000"
+  },
+  {
+   "repo": "johannesboyne/gofakes3",
+   "group": "broad",
+   "language": "Go",
+   "stars": 944,
+   "band": "100..1000"
+  },
+  {
+   "repo": "sirrobot01/decypharr",
+   "group": "broad",
+   "language": "Go",
+   "stars": 941,
+   "band": "100..1000"
+  },
+  {
+   "repo": "cadence-workflow/cadence",
+   "group": "broad",
+   "language": "Go",
+   "stars": 9571,
+   "band": "1000..10000"
+  },
+  {
+   "repo": "lib/pq",
+   "group": "broad",
+   "language": "Go",
+   "stars": 9976,
+   "band": "1000..10000"
+  },
+  {
+   "repo": "flannel-io/flannel",
+   "group": "broad",
+   "language": "Go",
+   "stars": 9568,
+   "band": "1000..10000"
+  },
+  {
+   "repo": "IceWhaleTech/CasaOS",
+   "group": "broad",
+   "language": "Go",
+   "stars": 37699,
+   "band": ">10000"
+  },
+  {
+   "repo": "vxcontrol/pentagi",
+   "group": "broad",
+   "language": "Go",
+   "stars": 34954,
+   "band": ">10000"
+  },
+  {
+   "repo": "restic/restic",
+   "group": "broad",
+   "language": "Go",
+   "stars": 37430,
+   "band": ">10000"
+  },
+  {
+   "repo": "deliveryatkh-max/isteel-app",
+   "group": "ai",
+   "language": "JavaScript",
+   "stars": 0,
+   "band": null
+  },
+  {
+   "repo": "Nekomant/Studhub",
+   "group": "ai",
+   "language": "TypeScript",
+   "stars": 0,
+   "band": null
+  },
+  {
+   "repo": "caspel26/hinoki",
+   "group": "ai",
+   "language": "Python",
+   "stars": 5,
+   "band": null
+  },
+  {
+   "repo": "vibspatial/spatiato",
+   "group": "ai",
+   "language": "Python",
+   "stars": 15,
+   "band": null
+  },
+  {
+   "repo": "dungeon-and-dragon/dfragon",
+   "group": "ai",
+   "language": "TypeScript",
+   "stars": 0,
+   "band": null
+  },
+  {
+   "repo": "cacheplane/threadplane",
+   "group": "ai",
+   "language": "TypeScript",
+   "stars": 164,
+   "band": null
+  },
+  {
+   "repo": "tradingbootcamp/metagame-2026",
+   "group": "ai",
+   "language": "TypeScript",
+   "stars": 1,
+   "band": null
+  },
+  {
+   "repo": "Elessiah/blueGenjiBot",
+   "group": "ai",
+   "language": "TypeScript",
+   "stars": 0,
+   "band": null
+  },
+  {
+   "repo": "Bobikobi/loomvale",
+   "group": "ai",
+   "language": "TypeScript",
+   "stars": 1,
+   "band": null
+  },
+  {
+   "repo": "kpenfound/osmia",
+   "group": "ai",
+   "language": "Go",
+   "stars": 2,
+   "band": null
+  },
+  {
+   "repo": "guilhermebittelbrunn/next-boilerplate",
+   "group": "ai",
+   "language": "TypeScript",
+   "stars": 0,
+   "band": null
+  },
+  {
+   "repo": "kushalpatil07/jevify",
+   "group": "ai",
+   "language": "Python",
+   "stars": 4,
+   "band": null
+  },
+  {
+   "repo": "aiur-team/khala",
+   "group": "ai",
+   "language": "TypeScript",
+   "stars": 1,
+   "band": null
+  },
+  {
+   "repo": "AlbertoRacerro/JarvisOS",
+   "group": "ai",
+   "language": "Python",
+   "stars": 0,
+   "band": null
+  },
+  {
+   "repo": "airpost-mail/airpost",
+   "group": "ai",
+   "language": "TypeScript",
+   "stars": 5,
+   "band": null
+  },
+  {
+   "repo": "irfanMiral/Mailspring",
+   "group": "ai",
+   "language": "TypeScript",
+   "stars": 0,
+   "band": null
+  },
+  {
+   "repo": "JMO-Labs/styx-portal",
+   "group": "ai",
+   "language": "Python",
+   "stars": 2,
+   "band": null
+  },
+  {
+   "repo": "luismgoyone/outpost",
+   "group": "ai",
+   "language": "TypeScript",
+   "stars": 0,
+   "band": null
+  },
+  {
+   "repo": "Elessiah/AppBlueGenji",
+   "group": "ai",
+   "language": "TypeScript",
+   "stars": 1,
+   "band": null
+  },
+  {
+   "repo": "bl4ko/clanker-ui",
+   "group": "ai",
+   "language": "Python",
+   "stars": 2,
+   "band": null
+  },
+  {
+   "repo": "wesbos/gym-equipment",
+   "group": "ai",
+   "language": "TypeScript",
+   "stars": 54,
+   "band": null
+  },
+  {
+   "repo": "beneviides/Viagem",
+   "group": "ai",
+   "language": "TypeScript",
+   "stars": 0,
+   "band": null
+  },
+  {
+   "repo": "Bredda/meant",
+   "group": "ai",
+   "language": "TypeScript",
+   "stars": 0,
+   "band": null
+  },
+  {
+   "repo": "Netdoc64/kfz-bewertung",
+   "group": "ai",
+   "language": "TypeScript",
+   "stars": 0,
+   "band": null
+  },
+  {
+   "repo": "T1nkiePlayz/Mochi",
+   "group": "ai",
+   "language": "TypeScript",
+   "stars": 0,
+   "band": null
+  },
+  {
+   "repo": "luceinaltis/poieo",
+   "group": "ai",
+   "language": "Python",
+   "stars": 0,
+   "band": null
+  },
+  {
+   "repo": "scottwmacleod/rollin",
+   "group": "ai",
+   "language": "TypeScript",
+   "stars": 1,
+   "band": null
+  },
+  {
+   "repo": "jardelkuhnen/ha-go",
+   "group": "ai",
+   "language": "Python",
+   "stars": 0,
+   "band": null
+  },
+  {
+   "repo": "bigcommerce/catalyst",
+   "group": "ai",
+   "language": "TypeScript",
+   "stars": 249,
+   "band": null
+  },
+  {
+   "repo": "TheLightbulbCompany/lightbulb",
+   "group": "ai",
+   "language": "Python",
+   "stars": 0,
+   "band": null
+  },
+  {
+   "repo": "lucillealvar/portfolio-louis",
+   "group": "ai",
+   "language": "JavaScript",
+   "stars": 0,
+   "band": null
+  },
+  {
+   "repo": "chisato-0103/ait-transit",
+   "group": "ai",
+   "language": "TypeScript",
+   "stars": 0,
+   "band": null
+  },
+  {
+   "repo": "Gryt-chat/ui",
+   "group": "ai",
+   "language": "TypeScript",
+   "stars": 0,
+   "band": null
+  },
+  {
+   "repo": "bgaldino/rlm-base-dev",
+   "group": "ai",
+   "language": "Python",
+   "stars": 45,
+   "band": null
+  },
+  {
+   "repo": "Solguficky/solguficky-hub",
+   "group": "ai",
+   "language": "TypeScript",
+   "stars": 0,
+   "band": null
+  },
+  {
+   "repo": "robinef/firemapper",
+   "group": "ai",
+   "language": "TypeScript",
+   "stars": 0,
+   "band": null
+  },
+  {
+   "repo": "zhichkin44-del/Possum-Studio",
+   "group": "ai",
+   "language": "JavaScript",
+   "stars": 0,
+   "band": null
+  },
+  {
+   "repo": "Foundry376/Mailspring",
+   "group": "ai",
+   "language": "TypeScript",
+   "stars": 18029,
+   "band": null
+  },
+  {
+   "repo": "binhld98/LiveCatch",
+   "group": "ai",
+   "language": "TypeScript",
+   "stars": 1,
+   "band": null
+  },
+  {
+   "repo": "AlexeyNixel/new-backend",
+   "group": "ai",
+   "language": "TypeScript",
+   "stars": 1,
+   "band": null
+  }
+ ]
+}
