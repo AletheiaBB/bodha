@@ -14,9 +14,11 @@ Write a record that lets the owner understand what you built, in plain words, we
 Skip it for typo fixes and formatting-only changes.
 
 ## Steps
-1. Get the facts. Run `python3 scripts/bodha.py facts` from this skill's folder, inside the user's repo. Add `--base <branch>` when the work is already committed on a branch. Use only the files, line ranges and links it reports. Never invent structure.
+Run every command from inside the user's repo. `<skill>` means this skill's folder, wherever it is installed, for example `.claude/skills/bodha` or `~/.claude/skills/bodha`.
+
+1. Get the facts: `python3 <skill>/scripts/bodha.py facts`. Add `--base <branch>` when the work is already committed on a branch. Use only the files, line ranges and links it reports. Never invent structure.
 2. Write the record to `.bodha/records/YYYY-MM-DD-short-title.md` using the template below.
-3. Run `python3 scripts/bodha.py stamp <record>`, then `python3 scripts/bodha.py check <record> --coverage`, with the same `--base` if you used one. Fix every problem it reports and run it again until it prints `ok`.
+3. Run `python3 <skill>/scripts/bodha.py stamp <record>`, then `python3 <skill>/scripts/bodha.py check <record> --coverage`, with the same `--base` if you used one. Fix every problem it reports and run it again until it prints `ok`.
 4. Tell the user where the record is and what its title says. Do not paste the whole record into the chat.
 
 ## Where the "why" comes from
