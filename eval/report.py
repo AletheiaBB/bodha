@@ -27,7 +27,7 @@ def wilson(k, n, z=1.96):
     d = 1 + z * z / n
     mid = (p + z * z / (2 * n)) / d
     half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
-    return p, mid - half, mid + half
+    return p, max(0.0, mid - half), min(1.0, mid + half)
 
 
 def bootstrap(groups, metric, seed=1):
