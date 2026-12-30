@@ -15,8 +15,8 @@ count, so those cases are code an AI assistant wrote.
 
 Experiment 1, file connections. Bodha's links (who imports whom) for the
 changed files are compared with ground truth from each language's own
-tools: Python's `ast` with its own module search, Go's parser plus
-`go list` for package folders, and the TypeScript compiler's reader and
+tools: Jedi for Python (eval/pyimports.py), Go's parser plus `go list`
+in every module, and the TypeScript compiler's reader and
 resolver with the project's tsconfig. None of it reuses Bodha's code.
 
 Experiment 2, out-of-date records. At each case's commit a record links
@@ -35,6 +35,7 @@ import argparse
 import ast
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -104,56 +105,33 @@ def pick_cases(repo, group, per_repo):
 
 # ------------------------------------------------------------ ground truth: imports
 
-def py_truth(repo, files, tracked):
-    tracked = set(tracked)
-    roots = [""] + (["src"] if os.path.isdir(os.path.join(repo, "src")) else [])
-
-    def module_file(base, dotted):
-        stem = "/".join(p for p in [base] + dotted.split(".") if p)
-        for cand in (stem + ".py", stem + "/__init__.py"):
-            if cand in tracked:
-                return cand
-        return None
-
-    out = {}
+def may_import(repo, files, changed):
+    """Files that could import a changed one: they must at least contain its module name."""
+    words = {"__init__" if PurePosixPath(p).stem == "__init__" else PurePosixPath(p).stem for p in changed}
+    words |= {PurePosixPath(p).parent.name for p in changed if PurePosixPath(p).stem == "__init__"}
+    wanted = re.compile(r"\b(?:" + "|".join(re.escape(w) for w in sorted(words) if w) + r")\b")
+    packages = {str(PurePosixPath(p).parent) for p in changed if PurePosixPath(p).stem == "__init__"}
+    picked = []
     for path in files:
-        try:
-            with open(os.path.join(repo, path), encoding="utf-8", errors="replace") as fh:
-                tree = ast.parse(fh.read())
-        except (SyntaxError, ValueError, OSError, RecursionError):
-            continue  # unparsable files are skipped on both sides
-        found = set()
-        here = str(PurePosixPath(path).parent)
-        here = "" if here == "." else here
-        for node in ast.walk(tree):
-            if isinstance(node, ast.Import):
-                for alias in node.names:
-                    hit = next((h for h in (module_file(r, alias.name) for r in roots) if h), None)
-                    if hit:
-                        found.add(hit)
-            elif isinstance(node, ast.ImportFrom):
-                if node.level:
-                    base = PurePosixPath(here)
-                    for _ in range(node.level - 1):
-                        base = base.parent
-                    bases = ["" if str(base) == "." else str(base)]
-                else:
-                    bases = roots
-                for base in bases:
-                    hit = module_file(base, node.module) if node.module else None
-                    subs = {module_file(base, f"{node.module}.{a.name}" if node.module else a.name)
-                            for a in node.names} - {None}
-                    if not node.module and not subs and base:
-                        hit = module_file(base, "")
-                    found |= ({hit} if hit else set()) | subs
-                    if hit or subs:
-                        break
-        found.discard(path)
-        out[path] = found
-    return out
+        text = bodha.read_text(repo, path)
+        near = any(path.startswith(d + "/") for d in packages) and re.search(r"^\s*from\s+\.", text, re.M)
+        if path in changed or near or wanted.search(text):
+            picked.append(path)
+    return picked
 
 
-def go_truth(repo, files, tracked):
+def py_truth(repo, files, tracked, changed):
+    changed = {p for p in changed if p.endswith(".py")}
+    if not changed:
+        return {}
+    picked = may_import(repo, files, changed)
+    out = subprocess.run([os.environ.get("EVAL_PYTHON", sys.executable), os.path.join(HERE, "pyimports.py"), repo],
+                         input="\n".join(picked), capture_output=True, text=True, check=True).stdout
+    known = set(tracked)
+    return {p: None if v is None else {t for t in v if t in known} for p, v in json.loads(out).items()}
+
+
+def go_truth(repo, files, tracked, changed):
     # Every module in the repo, wherever its go.mod sits, listed by Go itself.
     modules = [m for m in git(repo, "ls-files", "-z").split("\0") if PurePosixPath(m).name == "go.mod"
                and not {"vendor", "testdata", "node_modules", "third_party"} & set(PurePosixPath(m).parts)]
@@ -187,7 +165,7 @@ def go_truth(repo, files, tracked):
     return out
 
 
-def js_truth(repo, files, tracked):
+def js_truth(repo, files, tracked, changed):
     raw = subprocess.run(["node", os.path.join(HERE, "jsimports.js"), repo], input="\n".join(files),
                          capture_output=True, text=True).stdout
     supported = set(tracked)
@@ -198,13 +176,17 @@ TRUTH = {"python": py_truth, "go": go_truth, "js": js_truth}
 
 
 def truth_edges(repo, changed, tracked):
-    edges = set()
+    """Real links that touch a changed file, and the files no parser could read."""
+    edges, unreadable = set(), set()
     for lang, fn in TRUTH.items():
         lang_files = [p for p in tracked if bodha.language(p) == lang]
         if lang_files:
-            for src, dsts in fn(repo, lang_files, tracked).items():
-                edges |= {(src, d) for d in dsts if src in changed or d in changed}
-    return edges
+            for src, dsts in fn(repo, lang_files, tracked, changed).items():
+                if dsts is None:
+                    unreadable.add(src)
+                else:
+                    edges |= {(src, d) for d in dsts if src in changed or d in changed}
+    return edges, unreadable
 
 
 # ------------------------------------------------------------ experiment 1
@@ -219,7 +201,8 @@ def connections(repo, sha):
     tracked = [p for p in git(repo, "ls-files", "-z").split("\0") if p and bodha.language(p)]
     ours = {(f["path"], d) for f in result["files"] for d in f["uses"]}
     ours |= {(s, f["path"]) for f in result["files"] for s in f["used_by"]}
-    truth = truth_edges(repo, changed, tracked)
+    truth, unreadable = truth_edges(repo, changed, tracked)
+    ours = {(s, d) for s, d in ours if s not in unreadable}
     return {"seconds": seconds, "tracked": len(tracked), "ours": len(ours), "truth": len(truth),
             "both": len(ours & truth), "missed": sorted(map(list, truth - ours))[:3],
             "extra": sorted(map(list, ours - truth))[:3]}
