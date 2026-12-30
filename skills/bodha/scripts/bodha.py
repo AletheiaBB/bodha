@@ -228,6 +228,7 @@ class Resolver:
         self.tracked = set(tracked)
         # Absolute Python imports resolve from the repo root and from src/, like a normal install.
         self.py_roots = [""] + (["src"] if os.path.isdir(os.path.join(repo, "src")) else [])
+        self.js_configs = {}
         self.go_module = None
         if os.path.isfile(os.path.join(repo, "go.mod")):
             m = re.search(r"^module\s+(\S+)", read_text(repo, "go.mod"), re.M)
@@ -294,18 +295,84 @@ class Resolver:
         found = set()
         here = PurePosixPath(path).parent
         for spec in JS_SPEC.findall(text):
-            if not spec.startswith("."):
-                continue  # package import, not a repo file
-            target = os.path.normpath(str(here / spec)).replace(os.sep, "/")
-            cands = [target] + [target + e for e in JS_EXTENSIONS]
-            cands += [f"{target}/index{e}" for e in JS_EXTENSIONS]
-            if target.endswith(".js"):  # TypeScript files imported with a .js suffix
-                cands += [target[:-3] + e for e in (".ts", ".tsx")]
-            for cand in cands:
-                if cand in self.tracked:
-                    found.add(cand)
+            if spec.startswith("."):
+                targets = [os.path.normpath(str(here / spec)).replace(os.sep, "/")]
+            else:  # a path alias like "@/lib/db", or a package (dropped when nothing matches)
+                targets = self._js_alias(str(here), spec)
+            for target in targets:
+                hit = self._js_file(target)
+                if hit:
+                    found.add(hit)
                     break
         return found
+
+    def _js_file(self, target):
+        cands = [target] + [target + e for e in JS_EXTENSIONS]
+        cands += [f"{target}/index{e}" for e in JS_EXTENSIONS]
+        if target.endswith(".js"):  # TypeScript files imported with a .js suffix
+            cands += [target[:-3] + e for e in (".ts", ".tsx")]
+        return next((c for c in cands if c in self.tracked), None)
+
+    def _js_alias(self, folder, spec):
+        """Repo paths a non-relative import may point to, from the nearest tsconfig/jsconfig."""
+        config = self._js_config(folder)
+        if not config:
+            return []
+        base, paths = config
+        out = []
+        for pattern, targets in paths.items():
+            prefix, star, suffix = pattern.partition("*")
+            if star and spec.startswith(prefix) and spec.endswith(suffix) and len(spec) >= len(prefix) + len(suffix):
+                middle = spec[len(prefix):len(spec) - len(suffix)]
+                out += [os.path.normpath(os.path.join(base, t.replace("*", middle, 1))) for t in targets]
+            elif not star and spec == pattern:
+                out += [os.path.normpath(os.path.join(base, t)) for t in targets]
+        out.append(os.path.normpath(os.path.join(base, spec)))  # baseUrl lets "src/x" mean a repo file
+        return [t.replace(os.sep, "/") for t in out if not t.startswith("..")]
+
+    def _js_config(self, folder):
+        """(base folder, paths) from the nearest tsconfig.json or jsconfig.json, following "extends"."""
+        folder = "" if folder == "." else folder
+        if folder in self.js_configs:
+            return self.js_configs[folder]
+        result = None
+        found = False
+        for name in ("tsconfig.json", "jsconfig.json"):
+            cand = f"{folder}/{name}" if folder else name
+            if os.path.isfile(os.path.join(self.repo, cand)):
+                result, found = self._js_compiler_paths(cand, set()), True
+                break
+        if not found and folder:
+            parent = str(PurePosixPath(folder).parent)
+            result = self._js_config("" if parent == "." else parent)
+        self.js_configs[folder] = result
+        return result
+
+    def _js_compiler_paths(self, config, seen):
+        if config in seen or len(seen) > 5:
+            return None
+        seen.add(config)
+        data = load_jsonc(os.path.join(self.repo, config))
+        folder = str(PurePosixPath(config).parent)
+        folder = "" if folder == "." else folder
+        inherited = None
+        extends = data.get("extends")
+        for parent in [extends] if isinstance(extends, str) else (extends or []):
+            if isinstance(parent, str) and parent.startswith("."):
+                parent = os.path.normpath(os.path.join(folder, parent)).replace(os.sep, "/")
+                if not parent.endswith(".json"):
+                    parent += ".json"
+                inherited = self._js_compiler_paths(parent, seen) or inherited
+        options = data.get("compilerOptions") or {}
+        base_url, paths = options.get("baseUrl"), options.get("paths")
+        if base_url is None and paths is None:
+            return inherited
+        if paths is None and inherited:
+            paths = inherited[1]
+        base = os.path.normpath(os.path.join(folder, base_url or ".")).replace(os.sep, "/")
+        if base_url is None and inherited and options.get("paths") is None:
+            base = inherited[0]
+        return base, {k: v for k, v in (paths or {}).items() if isinstance(v, list)}
 
     def _go(self, text):
         found = set()
@@ -319,6 +386,37 @@ class Resolver:
                 rel = spec[len(self.go_module):].lstrip("/") or "."
                 found.update(self.go_dirs.get(rel, []))
         return found
+
+
+def load_jsonc(path):
+    """Read JSON that may contain comments and trailing commas, as tsconfig files do."""
+    try:
+        with open(path, encoding="utf-8", errors="replace") as fh:
+            text = fh.read()
+    except OSError:
+        return {}
+    out, i, n = [], 0, len(text)
+    while i < n:
+        if text[i] == '"':  # copy strings whole, so "https://..." is not read as a comment
+            j = i + 1
+            while j < n and text[j] != '"':
+                j += 2 if text[j] == "\\" else 1
+            out.append(text[i:j + 1])
+            i = j + 1
+        elif text.startswith("//", i):
+            end = text.find("\n", i)
+            i = n if end == -1 else end
+        elif text.startswith("/*", i):
+            end = text.find("*/", i + 2)
+            i = n if end == -1 else end + 2
+        else:
+            out.append(text[i])
+            i += 1
+    try:
+        data = json.loads(re.sub(r",(\s*[}\]])", r"\1", "".join(out)))
+    except ValueError:
+        return {}
+    return data if isinstance(data, dict) else {}
 
 
 # ---------------------------------------------------------------- diagram
