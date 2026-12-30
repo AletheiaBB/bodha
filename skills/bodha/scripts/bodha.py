@@ -41,6 +41,7 @@ LANGUAGES = {
     ".ts": "js", ".tsx": "js", ".mts": "js", ".cts": "js",
     ".go": "go",
 }
+PY_PROJECT_FILES = {"pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", "Pipfile"}
 JS_EXTENSIONS = [".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".mts", ".cts"]
 
 
@@ -220,19 +221,42 @@ def read_text(repo, path):
         return ""
 
 
+VENDORED_DIRS = {"vendor", "node_modules", "testdata", "third_party"}
+# Names Python resolves to its own library first. Empty before Python 3.10.
+STDLIB = getattr(sys, "stdlib_module_names", frozenset())
+
+
+def all_paths(repo):
+    """Tracked files plus new, not yet added ones."""
+    out = git(repo, "ls-files", "--cached", "--others", "--exclude-standard", "-z")
+    return sorted({p for p in out.split("\0") if p})
+
+
 class Resolver:
     """Turns import statements into repo file paths. Unresolved imports (packages) are dropped."""
 
     def __init__(self, repo, tracked):
         self.repo = repo
         self.tracked = set(tracked)
-        # Absolute Python imports resolve from the repo root and from src/, like a normal install.
-        self.py_roots = [""] + (["src"] if os.path.isdir(os.path.join(repo, "src")) else [])
+        self.py_roots, self.py_projects = [""], []
+        self.go_modules = []
+        for path in all_paths(repo):
+            folder, _, name = path.rpartition("/")
+            if VENDORED_DIRS & set(folder.split("/")):
+                continue
+            if name in PY_PROJECT_FILES and folder:
+                self.py_projects += [folder, f"{folder}/src"]
+            elif name == "go.mod":
+                m = re.search(r'^module\s+"?([^\s"]+)', read_text(repo, path), re.M)
+                if m:
+                    self.go_modules.append((m.group(1), folder))
+        # Python imports resolve from the repo root and src/, like a normal install.
+        if os.path.isdir(os.path.join(repo, "src")):
+            self.py_roots.append("src")
+        self.py_projects = sorted(set(self.py_projects))
+        self.go_modules.sort(key=lambda m: -len(m[0]))  # the longest module path wins
+        self.py_folders = None
         self.js_configs = {}
-        self.go_module = None
-        if os.path.isfile(os.path.join(repo, "go.mod")):
-            m = re.search(r"^module\s+(\S+)", read_text(repo, "go.mod"), re.M)
-            self.go_module = m.group(1) if m else None
         self.go_dirs = {}
         for path in tracked:
             if path.endswith(".go") and not path.endswith("_test.go"):
@@ -259,17 +283,43 @@ class Resolver:
                 return cand
         return None
 
+    def _py_bases(self, here, module):
+        """Folders an absolute import may start from, nearest first.
+
+        That is the folder holding this file's top package, the project folders above
+        it, then the repo root and src/. A sibling project counts only when it is the
+        one project that has the module, so two services that both have `app` never mix.
+        """
+        if module.split(".")[0] in STDLIB:
+            return self.py_roots
+        top = here
+        while top and f"{top}/__init__.py" in self.tracked:
+            top = top.rpartition("/")[0]
+        above = [p for p in self.py_projects if here == p or here.startswith(p + "/")
+                 or (p.endswith("/src") and here.startswith(p[:-3]))]
+        near = [top] + sorted(above, key=len, reverse=True) + self.py_roots
+        first = module.split(".")[0]
+        others = [p for p in self.py_projects if p not in near and
+                  (self._py_file(p, first) or self._py_folder(f"{p}/{first}"))]
+        return list(dict.fromkeys(near)) + (others if len(others) == 1 else [])
+
+    def _py_folder(self, folder):
+        if self.py_folders is None:
+            self.py_folders = {str(parent) for p in self.tracked if p.endswith(".py")
+                               for parent in PurePosixPath(p).parents}
+        return folder in self.py_folders
+
     def _python(self, path, text):
         found = set()
+        here = str(PurePosixPath(path).parent)
+        here = "" if here == "." else here
         for m in PY_IMPORT.finditer(text):
             for name in m.group(1).split(","):
-                for root in self.py_roots:
+                for root in self._py_bases(here, name.strip()):
                     hit = self._py_file(root, name.strip())
                     if hit:
                         found.add(hit)
                         break
-        here = str(PurePosixPath(path).parent)
-        here = "" if here == "." else here
         for m in PY_FROM.finditer(text):
             dots, module, names = m.group(1), m.group(2), re.findall(r"\w+", m.group(3))
             if dots:  # relative import: resolve against this file's package
@@ -278,7 +328,7 @@ class Resolver:
                     base = base.parent
                 bases = ["" if str(base) == "." else str(base)]
             else:
-                bases = self.py_roots
+                bases = self._py_bases(here, module)
             for base in bases:
                 hit = self._py_file(base, module) if module else None
                 subs = {self._py_file(base, f"{module}.{n}" if module else n) for n in names} - {None}
@@ -376,15 +426,15 @@ class Resolver:
 
     def _go(self, text):
         found = set()
-        if not self.go_module:
-            return found
         specs = GO_SINGLE.findall(text)
         for block in GO_BLOCK.findall(text):
             specs += GO_QUOTED.findall(block)
         for spec in specs:
-            if spec == self.go_module or spec.startswith(self.go_module + "/"):
-                rel = spec[len(self.go_module):].lstrip("/") or "."
-                found.update(self.go_dirs.get(rel, []))
+            for module, folder in self.go_modules:
+                if spec == module or spec.startswith(module + "/"):
+                    target = "/".join(p for p in (folder, spec[len(module):].strip("/")) if p)
+                    found.update(self.go_dirs.get(target or ".", []))
+                    break
         return found
 
 
