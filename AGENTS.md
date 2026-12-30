@@ -34,6 +34,3 @@ Owner: gvarchala-pixel. These rules apply to every coding assistant working in t
 - No `pull_request_target`, and no untrusted input inside `run:`. zizmor checks every workflow change.
 - Secrets never go in the repo, logs or prompts. gitleaks runs locally and in CI over the full history.
 - New dependencies need a reason in the PR body. Updates wait 7 days after release (Dependabot `cooldown`).
-
-## 7. Open questions
-- Employer IP-assignment limits on side projects are unresolved. Flag anything that could touch employer IP.
