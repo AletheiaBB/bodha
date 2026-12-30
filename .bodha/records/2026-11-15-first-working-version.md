@@ -19,12 +19,12 @@ graph LR
 ```
 
 ## Why each part exists
-- [skills/bodha/SKILL.md:16-22](/skills/bodha/SKILL.md#L16-L22 "h:1f68d395f3") These steps tell any coding assistant how to write a record. The skill is one file, so it installs anywhere.
-- [skills/bodha/scripts/bodha.py:346-389](/skills/bodha/scripts/bodha.py#L346-L389 "h:321a55892b") This gathers the exact facts about a change. The assistant writes reasons around facts instead of guessing the structure.
+- [skills/bodha/SKILL.md:16-22](/skills/bodha/SKILL.md#L16-L22 "h:96e022cb3a") These steps tell any coding assistant how to write a record. The skill is one file, so it installs anywhere.
+- [skills/bodha/scripts/bodha.py:444-487](/skills/bodha/scripts/bodha.py#L444-L487 "h:321a55892b") This gathers the exact facts about a change. The assistant writes reasons around facts instead of guessing the structure.
 - [skills/bodha/scripts/bodha.py:169-187](/skills/bodha/scripts/bodha.py#L169-L187 "h:bfdb1bbf23") This lists every changed file with exact line ranges. It also handles renames, binary files and repos with no commits yet.
-- [skills/bodha/scripts/bodha.py:223-321](/skills/bodha/scripts/bodha.py#L223-L321 "h:9eec8e1f93") This finds which files use each other in Python, JavaScript and Go. It draws only the files near the change, so the picture stays small.
-- [skills/bodha/scripts/bodha.py:451-475](/skills/bodha/scripts/bodha.py#L451-L475 "h:3cddeef511") Stamping saves a short fingerprint of the lines each link points to.
-- [skills/bodha/scripts/bodha.py:485-528](/skills/bodha/scripts/bodha.py#L485-L528 "h:2a4e721c8b") Checking compares those fingerprints with the code today. It says when code moved or changed, so an old record never quietly lies. When the same text appears several times, it asks you to fix the link by hand instead of guessing.
+- [skills/bodha/scripts/bodha.py:223-388](/skills/bodha/scripts/bodha.py#L223-L388 "h:a0107bad98") This finds which files use each other in Python, JavaScript and Go, including path aliases from tsconfig or jsconfig. It draws only the files near the change, so the picture stays small.
+- [skills/bodha/scripts/bodha.py:549-573](/skills/bodha/scripts/bodha.py#L549-L573 "h:3cddeef511") Stamping saves a short fingerprint of the lines each link points to.
+- [skills/bodha/scripts/bodha.py:583-626](/skills/bodha/scripts/bodha.py#L583-L626 "h:2a4e721c8b") Checking compares those fingerprints with the code today. It says when code moved or changed, so an old record never quietly lies. When the same text appears several times, it asks you to fix the link by hand instead of guessing.
 - [tests/test_facts.py:70-162](/tests/test_facts.py#L70-L162 "h:c7757833d3") These tests build small throwaway repos and confirm the facts are right for each language.
 - [tests/test_check.py:27-95](/tests/test_check.py#L27-L95 "h:252a1750b9") These tests change code after a record is written and confirm the checker notices.
 - [tests/test_e2e_findings.py:17-104](/tests/test_e2e_findings.py#L17-L104 "h:81308f5569") These tests cover problems found by running Bodha end to end, like renamed files and binary files.
