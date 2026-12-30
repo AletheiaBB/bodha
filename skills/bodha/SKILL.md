@@ -18,7 +18,7 @@ Run every command from inside the user's repo. `<skill>` means this skill's fold
 
 1. Get the facts: `python3 <skill>/scripts/bodha.py facts`. Add `--base <branch>` when the work is already committed on a branch. Use only the files, line ranges and links it reports. Never invent structure.
 2. Write the record to `.bodha/records/YYYY-MM-DD-short-title.md` using the template below.
-3. Run `python3 <skill>/scripts/bodha.py stamp <record>`, then `python3 <skill>/scripts/bodha.py check <record> --coverage`, with the same `--base` if you used one. Fix every problem it reports and run it again until it prints `ok`.
+3. Run `python3 <skill>/scripts/bodha.py stamp <record>`. Then run `python3 <skill>/scripts/bodha.py check <record> --coverage`, adding the same `--base` as in step 1 if you used one. Fix every problem it reports and run `check` again until it prints `ok`.
 4. Tell the user where the record is and what its title says. Do not paste the whole record into the chat.
 
 ## Where the "why" comes from
