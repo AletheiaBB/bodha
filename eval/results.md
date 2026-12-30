@@ -4,6 +4,15 @@
 
 Reproduce: clone each repo in `dataset.json`, then run `python3 eval/run.py eval/dataset.json <clones>` and `python3 eval/report.py`. `results.json` holds the compact results, including each repo's commit at the time.
 
+> **Correction, 2026-12-30.** The connection scores in section 1 are too high for repos that keep several projects in subfolders. Bodha only looked for `go.mod` and Python packages at the top of a repo (or in `src/`), and the answer key made the same assumption, so the misses were not counted. The lookup is fixed. A separate check on the public repos in this sample that have such subfolders gave:
+>
+> | Real links found | Before | After | Answer key |
+> |---|---|---|---|
+> | Python, 13 repos, up to 120 files each | 56.5% (1,900 of 3,364) | 98.3% (3,307 of 3,364) | [Jedi](https://github.com/davidhalter/jedi), which shares no code with Bodha |
+> | Go, 7 repos, every file | 83.7% (92,343 of 110,342) | 100.0% (110,341 of 110,342) | `go list` run in every module |
+>
+> Several repos scored 0% before. Section 1 will be replaced by a full rerun with the corrected answer key. Sections 2 to 4 do not depend on this lookup.
+
 ## Sample
 
 | Group | Repos | Commits | How chosen |
@@ -13,7 +22,7 @@ Reproduce: clone each repo in `dataset.json`, then run `python3 eval/run.py eval
 
 Bot commits (Dependabot, Renovate) and vendored or generated files were excluded.
 
-## 1. File connections
+## 1. File connections (overstated, see the correction above)
 
 Bodha's links between files, compared with each language's own tools: Python's `ast`, Go's parser with `go list`, and the TypeScript compiler's resolver with each folder's tsconfig.
 

@@ -154,17 +154,21 @@ def py_truth(repo, files, tracked):
 
 
 def go_truth(repo, files, tracked):
-    if not os.path.isfile(os.path.join(repo, "go.mod")):
-        return {}
+    # Every module in the repo, wherever its go.mod sits, listed by Go itself.
+    modules = [m for m in git(repo, "ls-files", "-z").split("\0") if PurePosixPath(m).name == "go.mod"
+               and not {"vendor", "testdata", "node_modules", "third_party"} & set(PurePosixPath(m).parts)]
     # `go list` may fetch the Go version and modules a repo asks for; it never builds or runs repo code.
     env = dict(os.environ, GOFLAGS="-mod=mod", GOWORK="off", GOTOOLCHAIN="auto")
-    listed = subprocess.run(["go", "list", "-e", "-find", "-f", "{{.ImportPath}}\t{{.Dir}}", "./..."],
-                            cwd=repo, capture_output=True, text=True, env=env).stdout
     dirs = {}
-    for line in listed.splitlines():
-        if "\t" in line:
-            imp, d = line.split("\t", 1)
-            dirs[imp] = os.path.relpath(d, repo).replace(os.sep, "/")
+    for mod in modules:
+        listed = subprocess.run(["go", "list", "-e", "-find", "-f", "{{.ImportPath}}\t{{.Dir}}", "./..."],
+                                cwd=os.path.join(repo, os.path.dirname(mod)), capture_output=True, text=True, env=env)
+        for line in listed.stdout.splitlines():
+            if "\t" in line:
+                imp, d = line.split("\t", 1)
+                dirs[imp] = os.path.relpath(d, repo).replace(os.sep, "/")
+    if not dirs:
+        return {}
     by_dir = {}
     for p in tracked:
         if p.endswith(".go") and not p.endswith("_test.go"):
