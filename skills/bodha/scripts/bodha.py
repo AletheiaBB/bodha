@@ -207,6 +207,7 @@ JS_SPEC = re.compile(
     r"""(?:import\s[^'"]*?from\s*|import\s*\(\s*|require\s*\(\s*|export\s[^'"]*?from\s*|import\s+)['"]([^'"]+)['"]""")
 GO_BLOCK = re.compile(r"^\s*import\s*\((.*?)\)", re.M | re.S)
 GO_SINGLE = re.compile(r'^\s*import\s+(?:\w+\s+)?"([^"]+)"', re.M)
+GO_COMMENT = re.compile(r"//[^\n]*|/\*.*?\*/", re.S)
 GO_QUOTED = re.compile(r'"([^"]+)"')
 
 
@@ -426,6 +427,7 @@ class Resolver:
 
     def _go(self, text):
         found = set()
+        text = GO_COMMENT.sub("", text)  # a ")" in a comment must not end the import list
         specs = GO_SINGLE.findall(text)
         for block in GO_BLOCK.findall(text):
             specs += GO_QUOTED.findall(block)

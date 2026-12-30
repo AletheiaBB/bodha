@@ -41,6 +41,14 @@ class MultiModuleTest(unittest.TestCase):
                  "main.go": 'package main\n\nimport "example.com/app/tools"\n'}
         self.assertEqual(self.uses(files, "main.go"), ["nested/tools.go"])
 
+    def test_go_comment_with_a_bracket_does_not_end_the_import_list(self):
+        # Found by the evaluation in flannel-io/flannel, where most imports were missed.
+        files = {"go.mod": "module example.com/app\n", "a/a.go": "package a\n", "b/b.go": "package b\n",
+                 "old/old.go": "package old\n",
+                 "main.go": 'package main\n\nimport (\n\t_ "example.com/app/a"\n\t// needed for its init() to run\n'
+                            '\t_ "example.com/app/b"\n\t// _ "example.com/app/old"\n)\n'}
+        self.assertEqual(self.uses(files, "main.go"), ["a/a.go", "b/b.go"])
+
     def test_vendored_go_mod_is_ignored(self):
         files = {"api/go.mod": "module example.com/api\n", "api/main.go": 'package main\n\nimport "other.com/lib"\n',
                  "api/vendor/other.com/lib/go.mod": "module other.com/lib\n",
