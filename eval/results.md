@@ -1,85 +1,70 @@
 # Evaluation
 
-Run on 2026-11-15 against 105 real commits from 7 public repos. Reproduce with `python3 eval/run.py <folder of clones>`. Raw results are in `results.json`.
+774 real commits from 88 GitHub repos, run on 2026-12-30. Numbers in brackets are 95% confidence intervals from a bootstrap over repos.
 
-## What was tested
+Reproduce: clone each repo in `dataset.json`, then run `python3 eval/run.py eval/dataset.json <clones>` and `python3 eval/report.py`. `results.json` holds the compact results, including each repo's commit at the time.
 
-Bodha makes two claims:
+## Sample
 
-1. **Its picture of how files connect is exact.** It reads imports with simple pattern matching, which is fast and needs nothing installed.
-2. **Its records notice when they go out of date.** Every code link carries a fingerprint of the lines it points at.
+| Group | Repos | Commits | How chosen |
+|---|---|---|---|
+| Broad sample | 48 | 461 | Random picks from GitHub search across Python, JavaScript, TypeScript and Go, and four popularity bands (10 to 10k+ stars) |
+| AI-written commits | 36 | 313 | Repos with commits marked "Co-Authored-By: Claude"; only those commits were tested |
 
-Each claim is scored against a ground truth that Bodha does not use.
+Bot commits (Dependabot, Renovate) and vendored or generated files were excluded.
 
-- **Connections:** each language's own parser. That's Python's `ast`, Go's `go/parser` (`goimports/`) and the TypeScript compiler (`jsimports.js`). The score covers every link to or from a changed file.
-- **Going out of date:** `git blame --reverse`, git's own tracking of each original line. For each commit, a record links every changed block of lines. The repo then moves 50 commits forward, and `check` runs again.
+## 1. File connections
 
-## The eval set
+Bodha's links between files, compared with each language's own tools: Python's `ast`, Go's parser with `go list`, and the TypeScript compiler's resolver with each folder's tsconfig.
 
-| Repo | Language | Commit at the time |
-|---|---|---|
-| [go-chi/chi](https://github.com/go-chi/chi) | Go | c64ed7d6635f |
-| [spf13/cobra](https://github.com/spf13/cobra) | Go | adbc8813901b |
-| [pallets/click](https://github.com/pallets/click) | Python | e38188e9e205 |
-| [encode/httpx](https://github.com/encode/httpx) | Python | b5addb64f016 |
-| [Textualize/rich](https://github.com/Textualize/rich) | Python | 3a109ccdffe5 |
-| [expressjs/express](https://github.com/expressjs/express) | JavaScript | 43fca52d28a4 |
-| [sindresorhus/ky](https://github.com/sindresorhus/ky) | TypeScript | 3541888878c4 |
+| Slice | Precision | Recall | F1 |
+|---|---|---|---|
+| **All** | **99.5% (99.2-99.9)** | **99.5% (98.0-100.0)** | **99.5% (98.8-99.9)** |
+| Broad sample | 99.3% (99.0-99.9) | 99.2% (96.2-100.0) | 99.3% (97.9-99.9) |
+| AI-written commits | 99.9% (99.5-100.0) | 99.9% (99.5-100.0) | 99.9% (99.5-100.0) |
+| Python | 99.6% (98.7-100.0) | 99.8% (99.0-100.0) | 99.7% (99.1-100.0) |
+| JavaScript / TypeScript | 99.7% (99.4-99.9) | 99.9% (99.6-100.0) | 99.8% (99.5-99.9) |
+| Go | 99.4% (99.0-100.0) | 99.2% (94.6-100.0) | 99.3% (97.2-100.0) |
 
-From each repo: the 15 most recent commits that change 1 to 15 source files and have at least 50 newer commits after them. No hand-picking.
+## 2. Out-of-date links
 
-## Results
+Each commit's changed lines (and, for Python, each enclosing function) were linked and stamped, then checked 10, 50 and 200 commits later. A link counts as stale when `git blame --reverse` shows any of its lines was edited or deleted.
 
-### 1. Connections between files
+| Commits later | Links | Stale | Precision | Recall | F1 | False-positive rate |
+|---|---|---|---|---|---|---|
+| 10 | 7,423 | 988 | 83.0% (77.7-88.0) | 98.9% (97.9-99.7) | 90.3% (86.9-93.3) | 3.1% (2.2-4.1) |
+| 50 | 6,644 | 1,889 | 86.6% (82.0-90.7) | 98.8% (98.1-99.4) | 92.3% (89.6-94.6) | 6.1% (4.4-7.9) |
+| 200 | 4,393 | 1,885 | 90.5% (86.0-94.2) | 99.3% (98.6-99.7) | 94.7% (92.1-96.7) | 7.9% (5.7-10.2) |
+| **All** | **18,460** | **4,762** | **87.3% (83.7-90.7)** | **99.0% (98.5-99.4)** | **92.8% (90.6-94.7)** | **5.0% (3.8-6.3)** |
 
-| Repo | Language | Commits | Precision | Recall | Time per run |
-|---|---|---|---|---|---|
-| chi | Go | 15 | 100.0% | 100.0% | 0.01s |
-| click | Python | 15 | 98.9% | 100.0% | 0.03s |
-| cobra | Go | 15 | 100.0% | 100.0% | 0.02s |
-| express | JavaScript | 15 | 100.0% | 100.0% | 0.02s |
-| httpx | Python | 15 | 100.0% | 100.0% | 0.02s |
-| ky | TypeScript | 15 | 100.0% | 100.0% | 0.02s |
-| rich | Python | 15 | 100.0% | 100.0% | 0.04s |
-| **All** | | **105** | **99.8%** | **100.0%** | |
+Of the 686 false positives, 381 (2.8% of unedited links) are "the same text appears several times, fix this link by hand"; the link really does point at the wrong lines there. The other 305 (2.2%) are false alarms.
 
-Precision is the share of links Bodha drew that are real. Recall is the share of real links Bodha found.
-
-### 2. Noticing out-of-date records
-
-531 stamped links were checked again after 50 more commits.
-
-When the lines **were edited** (82 links):
-
-| What Bodha said | Share |
+| | Silent failures |
 |---|---|
-| Code changed, or file gone | 96.3% |
-| Same text appears several times, fix by hand | 1.2% |
-| Moved (wrong: it was edited) | 2.4% |
-| Still fine (wrong: it was edited) | 0.0% |
+| Bodha | 0.3% (0.2-0.4) |
+| Plain line link, no fingerprint | 54.2% (48.5-59.8) |
 
-When the lines **were not edited** (449 links):
+A silent failure is a link that points at edited or different code with no warning.
 
-| What Bodha said | Share | A plain line link |
-|---|---|---|
-| Still fine, same place | 39.4% | correct |
-| Moved, with the new line numbers | 50.8% | silently points at other code |
-| Same text appears several times, fix by hand | 9.4% | silently points at other code |
-| Code changed (false alarm) | 0.4% | |
+## 3. Reliability and speed
 
-A plain line link is what snapshot tools leave behind. After 50 commits, it pointed at different code in 60.6% of the cases where nothing was edited, and it never notices edits.
+| Measure | Value |
+|---|---|
+| Crashes | 0 of 774 runs (95% CI 0.0-0.5%) |
+| Time per `facts` run | median 0.05s, p95 0.56s, max 2.60s |
+| Repo size | median 192 source files, max 7,046 |
 
-## What the evaluation fixed
+## 4. Language coverage
 
-The first run found three bugs, now fixed and covered by tests:
+Of all source lines changed in each repo's last 100 commits, 94.9% (broad sample) and 97.5% (AI-written commits) are in languages Bodha reads. The repos were sampled by those four languages, so this is an upper bound for GitHub as a whole.
 
-- The Python import reader swallowed the line after each `from x import y`, so it missed every other import. Recall on httpx and rich went from 58% to 100%.
-- Standard library names such as `types` matched repo files with the same name, so `from types import X` drew a false link.
-- A one-line block like `}` was reported as "moved" when it had really been edited, because identical lines exist elsewhere. Now Bodha only says "moved" when the text appears exactly once. Otherwise it asks for a fix by hand. Edited code caught went from 49% to 96%.
+## What evaluation changed
 
-## Limits of this evaluation
+- On 2026-11-24, an earlier run on these 88 repos found 72.4% recall on JavaScript and TypeScript (78.6% on AI-written commits). Bodha did not follow tsconfig/jsconfig path aliases such as `@/lib/db`. It does now.
+- A first, smaller evaluation (7 hand-picked repos) found three bugs in Python imports and moved-code detection.
 
-- For Go and JavaScript, the ground truth uses each language's real parser, but turns import paths into files with the same rules Bodha uses. It tests reading imports, not those rules.
-- Only Python, Go, JavaScript and TypeScript were tested.
-- It does not measure how good the written "why" is. That needs an AI model to write records and people to judge them. It's the next evaluation to build.
-- It does not run competing tools. They need paid AI model calls, and the point here was to measure Bodha's own claims first.
+## Limits
+
+- This measures whether Bodha's facts and staleness checks are correct. It does not measure whether records help people understand code; that needs a study with people.
+- Only Python, JavaScript, TypeScript and Go are read. Other languages get line ranges but no connections.
+- Workspace packages imported by name (for example `@acme/ui` through `package.json`) are not resolved.
