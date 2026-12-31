@@ -2,35 +2,33 @@
 
 *Bodha* is Sanskrit for understanding.
 
-AI coding assistants can build a working app in an afternoon. The person who asked for it often can't explain how it works.
+AI can build you a working app in an afternoon. A week later, can you explain how it works?
 
-## The problem
+Bodha helps you understand what your coding assistant built. After a piece of work, it opens a page that walks you through one real example, step by step.
 
-You ask Claude, Codex or Cursor to build something. It writes hundreds of lines across many files. Then it tells you what it did in long, choppy messages that are hard to follow.
+![A Bodha page. It follows the price of an apple through four steps and marks the new ones in orange.](docs/bodha-page.png)
 
-A week later something breaks. You don't know where to look, why a file exists, or how the parts connect.
+Click a step to see what it does, why it's there, and the line of code behind it. The page also tells you why it was built that way, what could break, and asks you one question to check that it made sense.
 
-You felt productive, but you no longer understand your own code.
+## It tells you when it's out of date
 
-## What Bodha will do
+Code changes, and old notes start to lie. Every step on the page remembers the exact lines it describes. When those lines change, the page marks that step as out of date.
 
-When your coding assistant finishes a piece of work, Bodha writes a short record of it and saves it in your repo:
+We tested this on 18,460 links in real projects. A normal link to a line of code pointed at the wrong code, with no warning, 54% of the time. With Bodha it was about 0.3%. [See how we tested it](eval/results.md).
 
-- a small picture of only what changed, and where it connects to the rest of your code
-- one plain sentence for each part, saying why it exists
-- a link from each sentence to the exact lines it describes
-
-It works with any coding assistant. It runs on your machine and sends your code nowhere.
+We have not yet tested whether these pages help people understand their code better. That needs a study with real people.
 
 ## Try it
 
 Copy `skills/bodha` into your coding assistant's skills folder. For Claude Code, that's `.claude/skills/bodha` in your project. Then, after a piece of work, ask: "write a bodha record".
 
-The script it uses needs only Python 3.9 or newer:
+It works with any coding assistant that can read a skill file and run Python 3.9 or newer. Everything stays on your computer. The notes are plain text files in your repo, so your team can read them too.
+
+You can also run it yourself:
 
 ```bash
-python3 skills/bodha/scripts/bodha.py facts            # what changed, and what it connects to
-python3 skills/bodha/scripts/bodha.py check .bodha/records/*.md   # are the records still true?
+python3 .claude/skills/bodha/scripts/bodha.py show .bodha/records/<file>.md   # open the page
+python3 .claude/skills/bodha/scripts/bodha.py check .bodha/records/*.md       # are the notes still true?
 ```
 
 ## Status
