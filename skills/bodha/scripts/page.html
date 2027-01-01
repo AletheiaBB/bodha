@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src '{{script_hash}}'">
+<title>{{title}}</title>
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--ink:#1c1d1f;--dim:#5f6267;--line:#d9d9d4;--new:#a85600;--newbg:#fdf1df;--risk:#b3261a;--ok:#22733f;--code:#f0f0ed}
+@media(prefers-color-scheme:dark){:root{--bg:#141517;--card:#1d1f22;--ink:#ececea;--dim:#a3a6ab;--line:#383b40;--new:#f2b25c;--newbg:#33281a;--risk:#ff8a7d;--ok:#74cf93;--code:#26292d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:break-word}
+main{max-width:940px;margin:0 auto;padding:36px 20px 64px}
+h1{font-size:30px;line-height:1.2;margin:0 0 8px;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:19px;margin:0 0 4px}
+h3{font-size:16px;margin:0 0 4px}
+p{margin:0}
+section{margin-top:40px}
+code{font:.92em ui-monospace,Menlo,Consolas,monospace;background:var(--code);border-radius:4px;padding:1px 5px}
+.lead{font-size:18px;max-width:38em}
+.dim{color:var(--dim)}
+.fresh{color:var(--ok);font-size:14px;margin-top:10px}
+.old{color:var(--risk)}
+.steps{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat({{columns}},minmax(0,1fr));gap:26px}
+.steps li{position:relative}
+.steps li:not(:last-child):not(:nth-child({{columns}}n))::after{content:"";position:absolute;right:-19px;top:50%;width:11px;height:11px;border:solid var(--dim);border-width:2px 2px 0 0;transform:translateY(-50%) rotate(45deg)}
+button{font:inherit;color:inherit;text-align:left;width:100%;height:100%;min-height:132px;display:flex;flex-direction:column;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:14px;cursor:pointer}
+button.new{background:var(--newbg);border-color:var(--new)}
+button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:1px}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--new);outline-offset:2px}
+.tag{font-size:14px;color:var(--dim)}
+.new .tag{color:var(--new);font-weight:600}
+button.stale{border:1.5px dashed var(--risk)}
+.stale .tag{color:var(--risk);font-weight:600}
+.value{margin-top:auto;padding-top:10px;font-size:22px;line-height:1.25;font-weight:650;font-variant-numeric:tabular-nums}
+.detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;margin-top:18px}
+.detail[hidden]{display:none}
+.detail h3+p{margin-bottom:14px}
+.path{font-size:14px;color:var(--dim);margin-bottom:6px}
+pre{margin:0;background:var(--code);border-radius:6px;padding:12px;overflow:auto;max-height:280px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace}
+pre+.path,pre+.old{margin:8px 0 14px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:32px}
+.risk h2{color:var(--risk)}
+.two p+p,.two h2+p{margin-top:4px}
+details{border-top:1px solid var(--line);padding:16px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600}
+details p{margin-top:10px;max-width:40em}
+@media(max-width:700px){.steps,.detail{grid-template-columns:minmax(0,1fr)}.steps{gap:30px}button{min-height:0}
+.steps li:not(:last-child)::after,.steps li:not(:last-child):not(:nth-child({{columns}}n))::after{content:"";position:absolute;width:11px;height:11px;border:solid var(--dim);border-width:2px 2px 0 0;right:auto;left:50%;top:auto;bottom:-19px;transform:translateX(-50%) rotate(135deg)}}
+</style></head>
+<body><main>
+<h1>{{title}}</h1>
+{{intro}}
+{{fresh}}
+<section><h2>{{how}}</h2><p class="dim">Pick a step to see what it does and why it's there. Orange steps are new.</p>
+<ol class="steps">{{steps}}</ol>
+<div aria-live="polite">{{details}}</div></section>
+{{notes}}
+{{more}}
+</main><script>{{script}}</script></body></html>

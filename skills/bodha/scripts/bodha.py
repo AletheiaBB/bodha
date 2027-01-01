@@ -4,6 +4,7 @@
     bodha.py facts [--base REF] [--repo DIR]
     bodha.py stamp RECORD
     bodha.py check RECORD... [--coverage] [--base REF]
+    bodha.py show RECORD [--out FILE]
 
 `facts` prints JSON describing what changed: each changed file, the line
 ranges added or edited, which repo files each changed file uses or is used
@@ -16,6 +17,9 @@ record. `check` then proves each link still points at those same lines,
 reports links whose code moved or changed, and flags hard-to-read
 sentences. With --coverage it also requires every changed file to be
 explained.
+
+`show` turns a record into a page and opens it in the browser. The page is
+a file on this machine; nothing is sent anywhere.
 
 Code links in a record look like [app/db.py:4-9](/app/db.py#L4-L9).
 The leading slash means "from the repo root", which GitHub also uses.
@@ -30,7 +34,9 @@ import os
 import re
 import subprocess
 import sys
-from pathlib import PurePosixPath
+import tempfile
+import webbrowser
+from pathlib import Path, PurePosixPath
 
 MAX_SCAN_BYTES = 1_000_000  # skip very large files when reading imports
 MAX_NEIGHBORS = 8  # per changed file, per direction, to keep the diagram readable
@@ -177,6 +183,8 @@ def changed_files(repo, base):
         files[path] = {"status": status, "old_path": old_path, "lines": lines, "binary": path in binary}
     if not base:  # untracked files are new work too, except a freshly copied-in skill
         skill = skill_folder(repo)
+        if skill and git(repo, "ls-files", "--", skill):
+            skill = None  # part of the project already, so new files in it are real work
         for path in git(repo, "ls-files", "--others", "--exclude-standard", "-z").split("\0"):
             if not path or (skill and path.startswith(skill)):
                 continue
@@ -550,6 +558,101 @@ AI_TELLS = [
 ]
 
 
+# Records with a "How it works" section follow these tighter limits, so they stay easy to read.
+MAX_STEPS, MAX_TITLE_WORDS, MAX_PLAIN_WORDS = 6, 10, 20
+MAX_SENTENCES = {"intro": 2, "does": 2, "why": 2, "reason": 3, "breaks": 3, "answer": 2}
+HARD_WORDS = re.compile(r"\b(abstract(?:s|ion|ions)|agnostic|comprehensive(?:ly)?|decoupl\w+|encapsulat\w+|ensur(?:e|es|ing)|"
+                        r"facilitat\w+|holistic|idempoten\w+|instantiat\w+|instantiation|orchestrat\w+|paradigm|"
+                        r"propagat\w+|streamlin\w+|subsequent(?:ly)?|utiliz\w+|via)\b", re.I)
+STEP = re.compile(r"^\d+\.\s+(\(new\)\s+)?\*\*(.+?)\*\*(?:\s+`([^`]*)`)?[ \t]*\n((?:[ \t]+.*\n?|[ \t]*\n)*)", re.M | re.I)
+
+
+def parse_record(text):
+    """The parts of a record that has a "How it works" section, or None for the older format."""
+    head, *rest = re.split(r"^##[ \t]+", text, flags=re.M)
+    sections = {}
+    for part in rest:
+        name, _, body = part.partition("\n")
+        sections[name.strip()] = body.strip()
+    how = next((n for n in sections if n.lower().startswith("how it works")), None)
+    if how is None:
+        return None
+    title = re.search(r"^#[ \t]+(.+)$", head, re.M)
+    steps = []
+    for m in STEP.finditer(sections[how] + "\n"):
+        body = m.group(4)
+
+        def field(label):
+            hit = re.search(rf"^\s*[-*]\s+{label}:\s*(.+(?:\n(?!\s*[-*]\s).+)*)", body, re.M | re.I)
+            return re.sub(r"\s*\n\s*", " ", hit.group(1)).strip() if hit else ""
+
+        steps.append({"new": bool(m.group(1)), "title": m.group(2).strip(), "value": m.group(3) or "",
+                      "does": field("What it does"), "why": field("Why it['\u2019]s there"), "links": list(links(body))})
+    asked = re.match(r"\*\*(.+?)\*\*\s*(.*)", sections.get("Can you explain it back?", ""), re.S)
+    return {"title": title.group(1).strip() if title else "", "how": how,
+            "intro": head[title.end():].strip() if title else "", "steps": steps,
+            "reason": sections.get("Why it was built this way", ""), "breaks": sections.get("What could break", ""),
+            "question": asked.group(1).strip() if asked else "", "answer": asked.group(2).strip() if asked else "",
+            "also": sections.get("Other files that changed", "")}
+
+
+def plain_words(record):
+    """What makes this record hard to read, in words its writer can act on."""
+    problems = []
+    if not record["title"] or not record["intro"]:
+        problems.append("start with a title, then one or two sentences on what is different now")
+    if not record["steps"]:
+        problems.append("\"How it works\" has no steps the template would recognize")
+    if len(record["steps"]) > MAX_STEPS:
+        problems.append(f"{len(record['steps'])} steps is a lot to follow (max {MAX_STEPS})")
+    if not record["breaks"]:
+        problems.append("no \"What could break\" section")
+    texts = [("intro", "the intro", record["intro"]), ("reason", "\"Why it was built this way\"", record["reason"]),
+             ("breaks", "\"What could break\"", record["breaks"]), ("answer", "the answer", record["answer"]),
+             ("", "the question", record["question"]), ("", "\"Other files that changed\"", record["also"])]
+    for i, step in enumerate(record["steps"], 1):
+        if len(step["title"].split()) > MAX_TITLE_WORDS:
+            problems.append(f"step {i}: title is over {MAX_TITLE_WORDS} words")
+        for key, label in (("does", "What it does"), ("why", "Why it's there")):
+            if not step[key]:
+                problems.append(f"step {i}: missing \"{label}:\"")
+            texts.append((key, f"step {i}, \"{label}\"", step[key]))
+        if not step["links"]:
+            problems.append(f"step {i}: no code link")
+        texts.append(("", f"step {i}, title", step["title"]))
+    for key, where, text in texts:
+        parts = sentences(text)
+        if key and len(parts) > MAX_SENTENCES[key]:
+            problems.append(f"{where}: {len(parts)} sentences (max {MAX_SENTENCES[key]})")
+        for sentence in parts:
+            words = len(sentence.split())
+            if words > MAX_PLAIN_WORDS:
+                problems.append(f"{where}: sentence has {words} words (max {MAX_PLAIN_WORDS}): {sentence[:60]}...")
+        prose = " ".join(parts)
+        for word in sorted({w.lower() for w in HARD_WORDS.findall(prose)}):
+            problems.append(f"{where}: say {word!r} in simpler words")
+        for tell in AI_TELLS:
+            if tell in prose.lower():
+                problems.append(f"{where}: avoid {tell!r}")
+    return problems
+
+
+def link_state(repo, link):
+    """(state, first line now). States: ok, moved, repeated, changed, missing, outside, unstamped."""
+    lines, size = file_lines(repo, link["path"]), link["end"] - link["start"] + 1
+    if lines is None:
+        return "missing", None
+    if link["start"] < 1 or link["end"] > len(lines) or size < 1:
+        hits = find_blocks(lines, link["hash"], size) if link["hash"] and size > 0 else []
+        return ("moved", hits[0]) if len(hits) == 1 else ("outside", None)
+    if not link["hash"]:
+        return "unstamped", link["start"]
+    if fingerprint(lines[link["start"] - 1:link["end"]]) == link["hash"]:
+        return "ok", link["start"]
+    hits = find_blocks(lines, link["hash"], size)
+    return ("moved", hits[0]) if len(hits) == 1 else ("repeated" if hits else "changed", None)
+
+
 def fingerprint(lines):
     text = "\n".join(line.rstrip() for line in lines)
     return hashlib.sha1(text.encode("utf-8")).hexdigest()[:10]
@@ -632,6 +735,18 @@ def sentences(text):
     return [s.strip() for s in re.split(r"(?<=[.!?])\s+|\n+", text) if s.strip()]
 
 
+def older_format(text):
+    """Reading checks for records written before "How it works"."""
+    problems = []
+    m = WHY_HEADING.search(text)
+    body = text[m.end():].split("\n## ", 1)[0] if m else text
+    for sentence in sentences(body):
+        words = len(sentence.split())
+        if words > MAX_SENTENCE_WORDS:
+            problems.append(f"sentence has {words} words (max {MAX_SENTENCE_WORDS}): {sentence[:60]}...")
+    return problems + [f"avoid {tell!r}" for tell in AI_TELLS if tell in text.lower()]
+
+
 def check(repo, record_path, coverage=False, base=None):
     """Return a list of problems with one record. Empty means it passes."""
     with open(record_path, encoding="utf-8") as fh:
@@ -643,36 +758,32 @@ def check(repo, record_path, coverage=False, base=None):
         problems.append(f"{name}: no code links")
     for link in found:
         where = f"{name}: {link['path']}:{link['start']}-{link['end']}"
-        lines = file_lines(repo, link["path"])
+        state, start = link_state(repo, link)
         size = link["end"] - link["start"] + 1
-        if lines is None:
-            problems.append(f"{where}: file not found")
-        elif link["start"] < 1 or link["end"] > len(lines) or size < 1:
-            problems.append(f"{where}: outside the file ({len(lines)} lines)")
-        elif not link["hash"]:
-            problems.append(f"{where}: not stamped; run `bodha.py stamp`")
-        elif fingerprint(lines[link["start"] - 1:link["end"]]) != link["hash"]:
-            hits = find_blocks(lines, link["hash"], size)
-            if len(hits) == 1:
-                problems.append(f"{where}: code moved to lines {hits[0]}-{hits[0] + size - 1}")
-            elif hits:
-                problems.append(f"{where}: lines changed; the same text appears {len(hits)} times, "
-                                "so fix this link by hand")
-            else:
-                problems.append(f"{where}: code changed since this was written")
-    m = WHY_HEADING.search(text)
-    body = text[m.end():].split("\n## ", 1)[0] if m else text
-    for sentence in sentences(body):
-        words = len(sentence.split())
-        if words > MAX_SENTENCE_WORDS:
-            problems.append(f"{name}: sentence has {words} words (max {MAX_SENTENCE_WORDS}): {sentence[:60]}...")
-    lowered = text.lower()
-    for tell in AI_TELLS:
-        if tell in lowered:
-            problems.append(f"{name}: avoid {tell!r}")
+        if state != "ok":
+            problems.append(f"{where}: " + {
+                "missing": "file not found",
+                "outside": f"outside the file ({len(file_lines(repo, link['path']) or [])} lines)",
+                "unstamped": "not stamped; run `bodha.py stamp`",
+                "moved": f"code moved to lines {start}-{(start or 0) + size - 1}",
+                "repeated": "lines changed; the same text appears in several places, so fix this link by hand",
+                "changed": "code changed since this was written",
+            }[state])
+    record = parse_record(text)
+    if record:
+        problems += [f"{name}: {p}" for p in plain_words(record)]
+    else:
+        problems += [f"{name}: {p}" for p in older_format(text)]
     if coverage:
         cited = {link["path"] for link in found}
-        for f in facts(repo, base)["files"]:
+        changed = {f["path"]: f for f in facts(repo, base)["files"]}
+        for i, step in enumerate(record["steps"] if record else [], 1):
+            new = any(a <= link["end"] and link["start"] <= b for link in step["links"]
+                      for a, b in changed.get(link["path"], {}).get("lines", []))
+            if step["links"] and new != step["new"]:
+                problems.append(f"{name}: step {i}: " + ("mark it (new), this change touched its code" if new
+                                                         else "remove (new), this change did not touch its code"))
+        for f in changed.values():
             if f["status"] != "deleted" and f["lines"] and f["path"] not in cited and not is_record(f["path"]):
                 problems.append(f"{name}: changed file not explained: {f['path']}")
     return problems
@@ -680,6 +791,21 @@ def check(repo, record_path, coverage=False, base=None):
 
 def is_record(path):
     return path.startswith(".bodha/")
+
+
+def show(repo, record_path, out=None):
+    sys.dont_write_bytecode = True  # leave no cache files in the user's skill folder
+    import record_page  # only needed here
+
+    page = record_page.build(repo, record_path)
+    target = os.path.abspath(out) if out else os.path.join(tempfile.mkdtemp(prefix="bodha-"), "record.html")
+    with open(target, "w", encoding="utf-8") as fh:
+        fh.write(page)
+    print(target)
+    # Without a screen, webbrowser may start a text browser and block the terminal.
+    if not out and (sys.platform in ("darwin", "win32") or os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY")):
+        webbrowser.open(Path(target).as_uri())
+    return 0
 
 
 def main(argv=None):
@@ -694,15 +820,20 @@ def main(argv=None):
     p_check.add_argument("records", nargs="+")
     p_check.add_argument("--coverage", action="store_true", help="every changed file must be linked")
     p_check.add_argument("--base", help="with --coverage: compare HEAD with this ref")
+    p_show = sub.add_parser("show", help="open a record as a page in the browser")
+    p_show.add_argument("record")
+    p_show.add_argument("--out", help="write the page to this file and do not open it")
     args = parser.parse_args(argv)
     if args.command == "facts":
         json.dump(facts(args.repo, args.base), sys.stdout, indent=2)
         sys.stdout.write("\n")
         return 0
     repo = repo_root(".")
-    for record in [args.record] if args.command == "stamp" else args.records:
+    for record in args.records if args.command == "check" else [args.record]:
         if not os.path.isfile(record):
             raise SystemExit(f"bodha: record not found: {record}")
+    if args.command == "show":
+        return show(repo, args.record, args.out)
     if args.command == "stamp":
         problems = stamp(repo, args.record)
     else:

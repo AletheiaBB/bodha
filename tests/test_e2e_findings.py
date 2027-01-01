@@ -83,9 +83,14 @@ class OwnFilesTest(unittest.TestCase):
                 mod = importlib.util.module_from_spec(spec)
                 spec.loader.exec_module(mod)
                 paths = [f["path"] for f in mod.facts(r.path)["files"]]
+                sh(r.path, "add", ".claude")
+                sh(r.path, "commit", "-q", "-m", "add the skill")
+                write(r.path, ".claude/skills/bodha/new.py", "y = 1\n")
+                later = [f["path"] for f in mod.facts(r.path)["files"]]
             finally:
                 sys.path.pop(0)
             self.assertEqual(paths, ["a.py"])
+            self.assertEqual(later, [".claude/skills/bodha/new.py", "a.py"])  # committed skill: real work
 
     def test_missing_record_gives_a_plain_message(self):
         with Repo() as r:
